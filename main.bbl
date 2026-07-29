@@ -1,0 +1,160 @@
+\begin{thebibliography}{}
+
+\bibitem[Aguirre et~al., 2025a]{aguirre2024concentration}
+Aguirre, A., Nguyen, H.~H., and Wang, J. (2025a).
+\newblock Concentration of the number of real roots of random polynomials.
+\newblock {\em Electronic Journal of Probability}, 30.
+
+\bibitem[Aguirre et~al., 2025b]{aguirre2025weyl}
+Aguirre, A., Nguyen, H.~H., and Wang, J. (2025b).
+\newblock Real roots of random weyl polynomials with general coefficients:
+  Expectation and variance.
+\newblock {\em arXiv preprint arXiv:2511.07735}.
+
+\bibitem[Angst et~al., 2024]{angst2024dependent}
+Angst, J., Nguyen, O., and Poly, G. (2024).
+\newblock Roots of random trigonometric polynomials with general dependent
+  coefficients.
+\newblock {\em arXiv preprint arXiv:2409.15057}.
+
+\bibitem[Balcan et~al., 2020]{balcan2020semibandit}
+Balcan, M.-F., Dick, T., and Pegden, W. (2020).
+\newblock Semi-bandit optimization in the dispersed setting.
+\newblock In {\em Proceedings of the 36th Conference on Uncertainty in
+  Artificial Intelligence}, volume 124 of {\em Proceedings of Machine Learning
+  Research}, pages 909--918.
+
+\bibitem[Balcan et~al., 2018]{balcan2018dispersion}
+Balcan, M.-F., Dick, T., and Vitercik, E. (2018).
+\newblock Dispersion for data-driven algorithm design, online learning, and
+  private optimization.
+\newblock In {\em 2018 IEEE 59th Annual Symposium on Foundations of Computer
+  Science}, pages 603--614.
+
+\bibitem[Balcan and Long, 2013]{balcan2013active}
+Balcan, M.-F. and Long, P.~M. (2013).
+\newblock Active and passive learning of linear separators under log-concave
+  distributions.
+\newblock In {\em Proceedings of the 26th Annual Conference on Learning
+  Theory}, volume~30 of {\em Proceedings of Machine Learning Research}, pages
+  288--316.
+
+\bibitem[Balcan et~al., 2025]{balcan2025pfaffian}
+Balcan, M.~F., Nguyen, A.~T., and Sharma, D. (2025).
+\newblock Algorithm configuration for structured pfaffian settings.
+\newblock {\em Transactions on Machine Learning Research}.
+
+\bibitem[Balcan et~al., 2026]{balcan2026open}
+Balcan, M.-F., Pegden, W., and Sharma, D. (2026).
+\newblock Invited open problem: Online optimization of piecewise-lipschitz
+  functions with applications to data-driven algorithm design.
+\newblock In {\em Proceedings of the Thirty-Ninth Conference on Learning
+  Theory}, volume 336 of {\em Proceedings of Machine Learning Research}, pages
+  7111--7116.
+
+\bibitem[Balcan and Sharma, 2021]{balcan2021semisupervised}
+Balcan, M.-F.~F. and Sharma, D. (2021).
+\newblock Data driven semi-supervised learning.
+\newblock In {\em Advances in Neural Information Processing Systems},
+  volume~34.
+
+\bibitem[Briquel and B{\"u}rgisser, 2020]{briquel2020tau}
+Briquel, I. and B{\"u}rgisser, P. (2020).
+\newblock The real tau-conjecture is true on average.
+\newblock {\em Random Structures and Algorithms}, 57(2):279--303.
+
+\bibitem[B{\"u}rgisser et~al., 2019]{burgisser2019fewnomials}
+B{\"u}rgisser, P., Erg{\"u}r, A.~A., and Tonelli-Cueto, J. (2019).
+\newblock On the number of real zeros of random fewnomials.
+\newblock {\em SIAM Journal on Applied Algebra and Geometry}, 3(4):721--732.
+
+\bibitem[Can and Nguyen, 2025]{can2025concentration}
+Can, V.~H. and Nguyen, O. (2025).
+\newblock Concentration inequalities for the number of real zeros of {Kac}
+  polynomials.
+\newblock {\em Electronic Journal of Probability}, 30:1--23.
+\newblock Paper No. 71.
+
+\bibitem[Do et~al., 2026]{do2026noncentered}
+Do, Y.~Q., Nguyen, N. D.~V., and O'Rourke, S. (2026).
+\newblock Real roots of non-centered random polynomials.
+\newblock {\em arXiv preprint arXiv:2605.26402}.
+
+\bibitem[Edelman and Kostlan, 1995]{edelman1995zeros}
+Edelman, A. and Kostlan, E. (1995).
+\newblock How many zeros of a random polynomial are real?
+\newblock {\em Bulletin of the American Mathematical Society}, 32(1):1--37.
+
+\bibitem[Feliu and Sadeghimanesh, 2022]{feliu2022kacrice}
+Feliu, E. and Sadeghimanesh, A. (2022).
+\newblock Kac-rice formulas and the number of solutions of parametrized systems
+  of polynomial equations.
+\newblock {\em Mathematics of Computation}, 91(338):2739--2769.
+
+\bibitem[Glazer and Mikulincer, 2026]{glazer2026anticoncentration}
+Glazer, I. and Mikulincer, D. (2026).
+\newblock Anti-concentration of polynomials: {$L^p$} balls and symmetric
+  measures.
+\newblock {\em arXiv preprint arXiv:2603.22664}.
+
+\bibitem[G{\"o}tze et~al., 2018]{goetze2018correlation}
+G{\"o}tze, F., Kaliada, D., and Zaporozhets, D. (2018).
+\newblock Correlation functions of real zeros of random polynomials.
+\newblock {\em Journal of Mathematical Sciences}, 229(6):664--670.
+
+\bibitem[Haghtalab et~al., 2024]{haghtalab2024smoothed}
+Haghtalab, N., Roughgarden, T., and Shetty, A. (2024).
+\newblock Smoothed analysis with adaptive adversaries.
+\newblock {\em Journal of the ACM}, 71(3):19:1--19:34.
+
+\bibitem[Jindal et~al., 2020]{gindal2020sparse}
+Jindal, G., Pandey, A., Shukla, H., and Zisopoulos, C. (2020).
+\newblock How many zeros of a random sparse polynomial are real?
+\newblock In {\em Proceedings of the 45th International Symposium on Symbolic
+  and Algebraic Computation}, pages 273--280.
+
+\bibitem[Lam and Nguyen, 2025]{lam2025nonuniversal}
+Lam, P. and Nguyen, O. (2025).
+\newblock On the first non-universal term in random polynomial real zeros.
+\newblock {\em arXiv preprint arXiv:2509.12170}.
+
+\bibitem[Lov{\'a}sz and Vempala, 2007]{lovasz2007geometry}
+Lov{\'a}sz, L. and Vempala, S.~S. (2007).
+\newblock The geometry of logconcave functions and sampling algorithms.
+\newblock {\em Random Structures and Algorithms}, 30(3):307--358.
+
+\bibitem[Lubinsky and Pritsker, 2025]{lubinsky2025muntz}
+Lubinsky, D.~S. and Pritsker, I.~E. (2025).
+\newblock Zeros of random m{\"u}ntz polynomials.
+\newblock {\em Journal of Mathematical Analysis and Applications},
+  552(2):129799.
+
+\bibitem[Michelen, 2021]{michelen2021near}
+Michelen, M. (2021).
+\newblock Real roots near the unit circle of random polynomials.
+\newblock {\em Transactions of the American Mathematical Society},
+  374(6):4359--4374.
+
+\bibitem[Michelen and Yakir, 2025a]{michelen2025separation}
+Michelen, M. and Yakir, O. (2025a).
+\newblock Limit law for root separation in random polynomials.
+\newblock {\em arXiv preprint arXiv:2505.02723}.
+
+\bibitem[Michelen and Yakir, 2025b]{michelen2026universality}
+Michelen, M. and Yakir, O. (2025b).
+\newblock A simple proof of local universality for roots of {Kac} polynomials.
+\newblock {\em arXiv preprint arXiv:2511.21455}.
+
+\bibitem[Nguyen and Nguyen, 2024]{nguyen2024holes}
+Nguyen, H.~H. and Nguyen, O. (2024).
+\newblock Hole radii for the {Kac} polynomials and derivatives.
+\newblock {\em Stochastic Processes and their Applications}, 175:104386.
+
+\bibitem[Rudelson and Vershynin, 2015]{rudelson2015small}
+Rudelson, M. and Vershynin, R. (2015).
+\newblock Small ball probabilities for linear images of high-dimensional
+  distributions.
+\newblock {\em International Mathematics Research Notices},
+  2015(19):9594--9617.
+
+\end{thebibliography}

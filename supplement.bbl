@@ -1,0 +1,35 @@
+\begin{thebibliography}{}
+
+\bibitem[Balcan et~al., 2018]{balcan2018dispersion}
+Balcan, M.-F., Dick, T., and Vitercik, E. (2018).
+\newblock Dispersion for data-driven algorithm design, online learning, and
+  private optimization.
+\newblock In {\em 2018 IEEE 59th Annual Symposium on Foundations of Computer
+  Science}, pages 603--614.
+
+\bibitem[Balcan and Long, 2013]{balcan2013active}
+Balcan, M.-F. and Long, P.~M. (2013).
+\newblock Active and passive learning of linear separators under log-concave
+  distributions.
+\newblock In {\em Proceedings of the 26th Annual Conference on Learning
+  Theory}, volume~30 of {\em Proceedings of Machine Learning Research}, pages
+  288--316.
+
+\bibitem[Balcan et~al., 2025]{balcan2025pfaffian}
+Balcan, M.~F., Nguyen, A.~T., and Sharma, D. (2025).
+\newblock Algorithm configuration for structured pfaffian settings.
+\newblock {\em Transactions on Machine Learning Research}.
+
+\bibitem[Lov{\'a}sz and Vempala, 2007]{lovasz2007geometry}
+Lov{\'a}sz, L. and Vempala, S.~S. (2007).
+\newblock The geometry of logconcave functions and sampling algorithms.
+\newblock {\em Random Structures and Algorithms}, 30(3):307--358.
+
+\bibitem[Rudelson and Vershynin, 2015]{rudelson2015small}
+Rudelson, M. and Vershynin, R. (2015).
+\newblock Small ball probabilities for linear images of high-dimensional
+  distributions.
+\newblock {\em International Mathematics Research Notices},
+  2015(19):9594--9617.
+
+\end{thebibliography}

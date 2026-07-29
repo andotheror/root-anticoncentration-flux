@@ -1,0 +1,583 @@
+\documentclass[twoside]{article}
+
+\usepackage[preprint]{aistats2027}
+\usepackage[round,authoryear]{natbib}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+
+\bibliographystyle{apalike}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Len}{\operatorname{Len}}
+\newcommand{\Rzero}{\mathcal R_0}
+\newcommand{\Rone}{\mathcal R_1}
+\newcommand{\sphere}{\mathbb S}
+\newcommand{\calA}{\mathcal A}
+
+\begin{document}
+\onecolumn
+
+\aistatstitle{Supplement to Sharp Root Anti-Concentration for Online Algorithm Configuration}
+
+\appendix
+
+\section{Radon Flux and the Area Formula}
+
+We first make the measure-theoretic convention in the main paper explicit.
+For orthogonal unit vectors $u,v$, let
+\begin{align*}
+ p_u(s)&=\int_{\langle u,x\rangle=s}f(x)
+ \,d\mathcal H^{N-1}(x),\\
+ r_{u,v}(s)&=\int_{\langle u,x\rangle=s}|\langle v,x\rangle|f(x)
+ \,d\mathcal H^{N-1}(x).
+\end{align*}
+These are Radon derivatives defined for almost every $s$. We use
+\[
+ \Rzero(f)=\sup_u\|p_u\|_\infty,
+ \qquad
+ \Rone(f)=\sup_{u\perp v}\|r_{u,v}\|_\infty.
+\]
+This definition is independent of the representative of $f$. Equivalently,
+\begin{align}
+ \Rzero(f)
+ &=\sup_{u,J}\frac{\Prb\{\langle u,X\rangle\in J\}}{|J|},
+ \label{eq:slab-r0}\\
+ \Rone(f)
+ &=\sup_{u\perp v,J}\frac{\E[|\langle v,X\rangle|
+  \mathbf 1\{\langle u,X\rangle\in J\}]}{|J|},
+ \label{eq:slab-r1}
+\end{align}
+where the suprema range over bounded intervals of positive length. These
+small-slab formulas also specify the values when a Radon derivative has an
+exceptional representative.
+
+We will first use the area formula for a smooth density, then remove this
+temporary regularity by mollification. Let $\gamma_\epsilon$ be the centered
+Gaussian density with covariance $\epsilon^2I$ and let
+$f_\epsilon=f*\gamma_\epsilon$.
+
+\begin{lemma}[Flux-preserving mollification]\label{lem:mollification}
+For every $\epsilon>0$,
+\[
+ \Rzero(f_\epsilon)\leq\Rzero(f),\qquad
+ \Rone(f_\epsilon)\leq\Rone(f)
+ +\epsilon\sqrt{2/\pi}\,\Rzero(f).
+\]
+Moreover, $f_\epsilon\to f$ in $L^1(\mathbb R^N)$.
+\end{lemma}
+
+\begin{proof}
+Let $X$ have density $f$, let $G$ be an independent standard Gaussian, and
+fix orthogonal unit vectors $u,v$. Put $Y=\langle u,X\rangle$ and
+$Z=\langle v,X\rangle$. The projection density of $X+\epsilon G$ is the
+convolution of $p_u$ with a one-dimensional Gaussian density
+$\varphi_\epsilon$. Hence its supremum is at most $\Rzero(f)$. Independence
+of the two Gaussian projections and
+$\E|Z+\epsilon\langle v,G\rangle|\leq|Z|+
+\epsilon\sqrt{2/\pi}$ give, pointwise in $s$,
+\begin{align*}
+ r^{(\epsilon)}_{u,v}(s)
+ &\leq (r_{u,v}*\varphi_\epsilon)(s)
+ +\epsilon\sqrt{2/\pi}(p_u*\varphi_\epsilon)(s)\\
+ &\leq\Rone(f)+\epsilon\sqrt{2/\pi}\Rzero(f).
+\end{align*}
+Taking suprema proves the flux bounds. Gaussian kernels form an approximate
+identity, which proves $L^1$ convergence.
+\end{proof}
+
+\subsection{The swept-hyperplane inequality}
+
+Let $I=[c,d]$. Reparameterizing $(a,u)$ by its accumulated variation gives
+a Lipschitz curve with the same sweep, total variation, and spherical length.
+Choose an orthonormal basis $e_1(c),\ldots,e_{N-1}(c)$ of
+$u(c)^\perp$ and extend it by parallel transport
+\begin{equation}\label{eq:frame-ode}
+ e_j'(t)=-\langle u'(t),e_j(t)\rangle u(t).
+\end{equation}
+Differentiating inner products shows that the $e_j(t)$ remain orthonormal
+and perpendicular to $u(t)$. If $Q(t)$ has these columns, the map
+\[
+ \Phi(t,z)=-a(t)u(t)+Q(t)z
+\]
+parameterizes the hyperplane
+$H_t=\{x:\langle u(t),x\rangle=-a(t)\}$.
+
+\begin{lemma}[Sweep Jacobian]\label{lem:sweep-jacobian}
+For almost every $(t,z)$,
+\[
+ J_\Phi(t,z)=
+ |a'(t)+\langle u'(t),\Phi(t,z)\rangle|.
+\]
+Consequently,
+\begin{align}
+ &\int_{\cup_{t\in I}H_t}f(x)\,dx\notag\\
+ &\quad\leq \int_I\int_{H_t}
+ |a'(t)+\langle u'(t),x\rangle|f(x)
+ \,d\mathcal H^{N-1}(x)dt.
+ \label{eq:sweep-area}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The $z$ derivatives of $\Phi$ are the columns of $Q$. Equation
+\eqref{eq:frame-ode} gives
+\[
+ \partial_t\Phi
+ =-(a'+\langle u',Qz\rangle)u-au'.
+\]
+Only its component normal to the columns of $Q$ contributes to the
+$N$-dimensional Jacobian. Since
+$\langle u',\Phi\rangle=\langle u',Qz\rangle$, the displayed formula follows.
+Apply the area formula on $I\times B(0,M)$ and let $M$ increase. The area
+formula counts image points with their multiplicity. Discarding multiplicity
+gives \eqref{eq:sweep-area} by monotone convergence.
+\end{proof}
+
+For $u'(t)\ne0$, put $v(t)=u'(t)/\|u'(t)\|_2$. The identity
+$\langle u,u'\rangle=0$ implies $v(t)\perp u(t)$. Lemma
+\ref{lem:sweep-jacobian} and the triangle inequality give
+\begin{align*}
+ &\Prb\{\exists t\in I:
+ a(t)+\langle X,u(t)\rangle=0\}\\
+ &\leq \Rzero(f)\int_I|a'(t)|dt\\
+ &\quad+\Rone(f)\int_I\|u'(t)\|_2dt.
+\end{align*}
+For the smooth density $f_\epsilon$, all Radon slices in the last display are
+the continuous convolution versions, so their pointwise values are bounded by
+the fluxes. Lemma~\ref{lem:mollification} therefore gives
+\begin{align*}
+ \Prb_{f_\epsilon}\{X\in\calA_I(a,u)\}
+ &\leq\Rzero(f)\TV_I(a)+\Rone(f)\Len_I(u)\\
+ &\quad+\epsilon\sqrt{2/\pi}\Rzero(f)\Len_I(u).
+\end{align*}
+The probabilities converge to the probability under $f$ because
+$f_\epsilon\to f$ in $L^1$. Letting $\epsilon$ decrease to zero proves the
+upper bound in the affine flux theorem for every density. If either flux is
+infinite the statement is immediate.
+
+\subsection{Sharpness of both fluxes}
+
+We next prove that neither term can be reduced for a theorem uniform over all
+normalized affine boundaries.
+
+For any unit $u$, any $s\in\mathbb R$, and any $h>0$, take $I=[0,h]$,
+$u(t)=u$, and $a(t)=-(s+t)$. The boundary has a root exactly when
+$\langle u,X\rangle\in[s,s+h]$. Its denominator is $h$. Taking the supremum
+in \eqref{eq:slab-r0} proves
+\begin{equation}\label{eq:necessary-r0}
+ C_{\rm univ}(f)\geq\Rzero(f).
+\end{equation}
+
+For the rotational term, fix $u\perp v$ and define
+\[
+ u_\theta=\cos(\theta)u+\sin(\theta)v,
+ \qquad a(\theta)=-s,
+ \qquad 0\leq\theta\leq h.
+\]
+The spherical length is $h$. Let $(Y,Z)=(\langle u,X\rangle,
+\langle v,X\rangle)$ and write the root event as
+\[
+ E_h(s)=\{\exists\theta\in[0,h]:
+ Y\cos\theta+Z\sin\theta=s\}.
+\]
+We prove necessity directly from the slab form, without selecting a Radon
+representative. Fix a bounded interval $J$ and $M<\infty$. Let $E_h^M(s)$ be
+$E_h(s)$ intersected with $\{|Y|\leq M,|Z|\leq M\}$. Every offset $s$ defines
+an admissible boundary, so
+\begin{align}\label{eq:rotation-average}
+ C_{\rm univ}(f)
+ &\geq\sup_s\frac{\Prb(E_h(s))}{h}\notag\\
+ &\geq\frac{1}{h|J|}\int_J\Prb(E_h^M(s))ds.
+\end{align}
+For fixed $(Y,Z)$, let
+\[
+ S_h(Y,Z)=\{Y\cos\theta+Z\sin\theta:0\leq\theta\leq h\}.
+\]
+This is an interval. Fubini's theorem turns the last integral in
+\eqref{eq:rotation-average} into
+\[
+ \E\big[|S_h(Y,Z)\cap J|
+ \mathbf1\{|Y|\leq M,|Z|\leq M\}\big].
+\]
+Except when $Y$ is an endpoint of $J$, an event of probability zero, scalar
+differentiation at $\theta=0$ gives
+\[
+ \lim_{h\downarrow0}\frac{|S_h(Y,Z)\cap J|}{h}
+ =|Z|\mathbf1\{Y\in J\}.
+\]
+The ratio is at most $|Y|+|Z|\leq2M$, since the length of the image is at most
+the integral of the absolute derivative. Dominated convergence in
+\eqref{eq:rotation-average} yields
+\[
+ C_{\rm univ}(f)\geq
+ \frac{\E[|Z|\mathbf1\{Y\in J,|Y|\leq M,|Z|\leq M\}]}{|J|}.
+\]
+Letting $M$ increase and then taking the supremum over $J$ proves
+\begin{equation}\label{eq:necessary-r1}
+ C_{\rm univ}(f)\geq\Rone(f).
+\end{equation}
+Together with the upper bound, \eqref{eq:necessary-r0} and
+\eqref{eq:necessary-r1} prove the exact identity in the affine flux theorem.
+
+\section{Log-Concave Domination}
+
+\begin{proof}[Proof of the log-concave flux lemma]
+Every linear marginal of an isotropic log-concave law is isotropic and
+log-concave. A one-dimensional isotropic log-concave density has universally
+bounded essential supremum. This gives $\Rzero(g)\leq C$.
+
+For $u\perp v$, let $g_{u,v}$ be the density of
+$(\langle X,u\rangle,\langle X,v\rangle)$. It is an isotropic log-concave
+density on $\mathbb R^2$. Standard fixed-dimensional log-concave estimates
+give universal constants $C_1,c_1>0$ such that
+\[
+ g_{u,v}(y,z)\leq C_1\exp(-c_1\sqrt{y^2+z^2}).
+\]
+Therefore
+\[
+ \sup_y\int_{\mathbb R}|z|g_{u,v}(y,z)dz
+ \leq C_1\int_{\mathbb R}|z|e^{-c_1|z|}dz\leq C.
+\]
+The constants are independent of $N,u,v$. The required fixed-dimensional
+envelope is the $d=2$ case of Lemma 2 in \citet{balcan2013active}, based on
+the isotropic log-concave bounds of \citet{lovasz2007geometry}.
+\end{proof}
+
+\begin{proof}[Proof of the dominated reference theorem]
+Write
+\[
+ X=\Sigma^{-1/2}(\alpha-m).
+\]
+The reference law of $X$ is isotropic and log-concave. The law induced by
+$\mu$ has density at most $A$ times this reference density. Both Radon fluxes
+are therefore at most $CA$ by the log-concave flux lemma. Also
+\begin{align*}
+ \psi(t)+\langle\alpha,F(t)\rangle
+ &=\psi(t)+\langle m,F(t)\rangle
+ +\langle X,\Sigma^{1/2}F(t)\rangle\\
+ &=q(t)\{a(t)+\langle X,u(t)\rangle\}.
+\end{align*}
+Since $q(t)>0$, the original and normalized boundaries have the same roots.
+The affine flux theorem proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of the cube and Pfaffian consequences]
+The uniform law on $[-R,R]^N$ has mean zero, covariance $(R^2/3)I$, and
+density $(2R)^{-N}$. A density bounded by $\kappa$ on this cube is
+$A=\kappa(2R)^N$ dominated by the uniform law. Hence
+\begin{align*}
+ q(t)&=\frac R{\sqrt3}\|F(t)\|_2,
+ &u(t)&=\frac{F(t)}{\|F(t)\|_2},\\
+ a(t)&=\frac{\sqrt3}{R}\frac{\psi(t)}{\|F(t)\|_2}.
+\end{align*}
+Substitution in the dominated reference theorem proves the cube bound. If
+$\psi=0$ and $F/\|F\|_2$ is $L_F$-Lipschitz, its length on $I$ is at most
+$L_F|I|$. This proves the normalized Pfaffian corollary.
+\end{proof}
+
+\section{Independent Marginals}
+
+\begin{proof}[Proof of the independent-coefficients theorem]
+Let $t_0$ be the midpoint of $I$. If $h_\alpha(t)=a(t)+
+\langle\alpha,u(t)\rangle$ vanishes at $t\in I$, then
+\begin{align*}
+ |h_\alpha(t_0)|
+ &\leq L_a|t-t_0|+\|\alpha\|_2L_u|t-t_0|\\
+ &\leq \frac12(L_a+R\sqrt N L_u)|I|.
+\end{align*}
+Thus the fixed projection $\langle\alpha,u(t_0)\rangle$ lies in an interval
+of width at most $(L_a+R\sqrt N L_u)|I|$. The sharp one-dimensional case of
+the Rogozin--Ball comparison states that every unit projection of independent
+variables with marginal densities bounded by $\kappa$ has density at most
+$\sqrt2\kappa$ \citep{rudelson2015small}. Multiplying density by interval
+width proves the claimed bound.
+\end{proof}
+
+The dependence counterexample in the main paper is immediate from
+\[
+ r^2+\alpha_1r+\alpha_0=r^2+Zr-r^2-rZ=0.
+\]
+The marginal of $\alpha_1$ has density $2$ on an interval of length $1/2$.
+The marginal of $\alpha_0=-r^2-rZ$ has density $8$ on an interval of length
+$1/8$. Both supports lie in a fixed compact interval, although $r$ is a root
+with probability one.
+
+\section{Conditioning of the Monomial Curve}
+
+Let $F(t)=(1,t,\ldots,t^{d-1})$ and $S(t)=\|F(t)\|_2^2$.
+
+\begin{proof}[Spherical part of monomial conditioning]
+For $u=F/\|F\|_2$,
+\begin{align*}
+ \|u'(t)\|_2
+ &=\frac{\|(I-u(t)u(t)^\top)F'(t)\|_2}{\|F(t)\|_2}\\
+ &\leq\frac{\|F'(t)\|_2}{\|F(t)\|_2}.
+\end{align*}
+If $|t|\leq1$, then
+\begin{align*}
+ \|F'(t)\|_2^2
+ &=\sum_{i=1}^{d-1}i^2|t|^{2i-2}\\
+ &\leq(d-1)^2\sum_{j=0}^{d-2}|t|^{2j}
+ \leq(d-1)^2\|F(t)\|_2^2.
+\end{align*}
+If $|t|\geq1$, then
+\begin{align*}
+ \|F'(t)\|_2^2
+ &\leq(d-1)^2\sum_{i=1}^{d-1}|t|^{2i-2}\\
+ &\leq(d-1)^2\frac{\|F(t)\|_2^2}{t^2}
+ \leq(d-1)^2\|F(t)\|_2^2.
+\end{align*}
+Hence $\|u'(t)\|_2\leq d-1$ globally.
+\end{proof}
+
+\begin{proof}[Affine part of monomial conditioning]
+It is enough by symmetry to take $t\geq0$. On $0\leq t\leq1$,
+\[
+ a_0'(t)
+ =\frac{dt^{d-1}}{\sqrt S}
+ -\frac{t^dS'}{2S^{3/2}}
+ \leq\frac{dt^{d-1}}{\sqrt S}.
+\]
+Since $S(t)\geq d t^{2d-2}$ on this interval, $a_0'(t)\leq\sqrt d$.
+For $t\geq1$, put $y=t^{-2}$ and $Q(y)=1+y+\cdots+y^{d-1}$. Direct
+differentiation gives
+\[
+ a_0'(t)=\frac{\sum_{j=0}^{d-1}(j+1)y^j}{Q(y)^{3/2}}.
+\]
+The coefficient of $y^j$ in $Q(y)^2$ is $j+1$ for $0\leq j\leq d-1$.
+Since $0\leq y\leq1$,
+\[
+ \sum_{j=0}^{d-1}(j+1)y^j\leq Q(y)^2.
+\]
+It follows that $a_0'(t)\leq\sqrt{Q(y)}\leq\sqrt d$. The absolute derivative
+obeys the same bound for negative $t$.
+\end{proof}
+
+\begin{proof}[Proof of the monic-polynomial corollary]
+For a joint density bounded by $\kappa$ on the cube, the cube bound, the
+monomial conditioning lemma, and $A=\kappa(2R)^d$ give
+\[
+ \Prb(\text{root in }I)
+ \leq CA\left(d-1+\frac{\sqrt{3d}}R\right)|I|.
+\]
+For independent marginals, apply the independent-coefficients theorem with
+$N=d$, $L_a=\sqrt d$, and $L_u=d-1$. This gives
+\[
+ \sqrt2\kappa\{\sqrt d+R\sqrt d(d-1)\}|I|,
+\]
+which is the independent-marginal polynomial bound.
+\end{proof}
+
+\section{Matching Lower Bounds}
+
+\subsection{The Gaussian monic lower bound}
+
+Let $S=P_\alpha(1)$ and $D=P_\alpha'(1)$. For iid standard Gaussian
+coefficients,
+\begin{align*}
+ S&=1+\sum_{i=0}^{d-1}\alpha_i,
+ &D&=d+\sum_{i=0}^{d-1}i\alpha_i.
+\end{align*}
+Thus $S$ has variance $d$ and density
+\[
+ p_S(0)=\frac{e^{-1/(2d)}}{\sqrt{2\pi d}}.
+\]
+The Gaussian conditioning formulas give
+\begin{align*}
+ \E[D\mid S=0]&=d-\frac{\sum_{i=0}^{d-1}i}{d}
+ =\frac{d+1}{2},\\
+ \operatorname{Var}(D\mid S=0)
+ &=\sum_{i=0}^{d-1}i^2-
+ \frac{(\sum_{i=0}^{d-1}i)^2}{d}
+ =\frac{d(d^2-1)}{12}.
+\end{align*}
+The Kac--Rice intensity at one is
+\[
+ \rho_d(1)=p_S(0)\E[|D|\mid S=0].
+\]
+For a normal variable, the expected absolute value is minimized at zero
+mean. Consequently,
+\[
+ \rho_d(1)\geq
+ \frac{e^{-1/(2d)}\sqrt{d^2-1}}{\pi\sqrt{12}}.
+\]
+It remains to pass from intensity to hit probability. Let $K$ be a compact
+neighborhood of one and let $s\ne t$ lie in $K$. The covariance determinant
+of $(P_\alpha(s),P_\alpha(t))$ is
+\[
+ \det\operatorname{Cov}(P_\alpha(s),P_\alpha(t))
+ =\Theta_d((s-t)^2).
+\]
+Indeed, after dividing the second coordinate difference by $t-s$, the
+covariance converges to that of $(P_\alpha(s),P_\alpha'(s))$, which is
+nonsingular for $d\geq2$. Hence the joint value density at zero is at most
+$C_d/|s-t|$.
+
+Condition on $P_\alpha(s)=P_\alpha(t)=0$. Rolle's theorem and Taylor's
+theorem give
+\[
+ |P_\alpha'(s)P_\alpha'(t)|
+ \leq |s-t|^2\sup_{x\in K}|P_\alpha''(x)|^2.
+\]
+Gaussian regression, using the same nonsingular limiting value-derivative
+covariance, bounds the conditional expectation of the supremum on the right
+by a constant depending only on $d$ and $K$. The two-point Kac--Rice intensity
+therefore satisfies
+\[
+ \rho_{2,d}(s,t)\leq C_d|s-t|.
+\]
+If $N_\epsilon$ counts roots in $[1,1+\epsilon]$, the one- and two-point
+Kac--Rice formulas now give
+\begin{align*}
+ \E N_\epsilon&=\rho_d(1)\epsilon+o(\epsilon),\\
+ \E[N_\epsilon(N_\epsilon-1)]
+ &\leq C_d\int_1^{1+\epsilon}\int_1^{1+\epsilon}|s-t|,dsdt
+ =O_d(\epsilon^3).
+\end{align*}
+Thus the difference between $\E N_\epsilon$ and
+$\Prb\{N_\epsilon\geq1\}$ is $O_d(\epsilon^3)$. Therefore
+\[
+ \Prb\{N_{[1,1+\epsilon]}\geq1\}
+ =\rho_d(1)\epsilon+o(\epsilon),
+\]
+which proves the Gaussian monic proposition.
+
+\subsection{A product law for monic polynomials}
+
+\begin{proof}[Proof of the product-law lower bound]
+Write $d=2n$, set $M=R/2$, and let $\delta=1/(2\kappa)$. For
+$0\leq i<n$, define
+\[
+ m_i=-M-\frac1d,
+\]
+and for $n\leq i<d$, define
+\[
+ m_i=M-\frac1d.
+\]
+Let $\xi_i$ be independent and uniform on $[-\delta,\delta]$, and take
+$\alpha_i=m_i+\xi_i$. Each $\alpha_i$ has density $\kappa$ on an interval of
+length $1/\kappa$. Since $\kappa R\geq4$, $\delta\leq R/8$. Together with
+$R\geq1$ and $d\geq4$, this shows that all these intervals lie in $[-R,R]$.
+
+At $t=1$, cancellation of the centers gives
+\[
+ P_\alpha(1)=1+\sum_{i=0}^{d-1}m_i+\sum_{i=0}^{d-1}\xi_i
+ =S_\xi,
+ \qquad S_\xi=\sum_{i=0}^{d-1}\xi_i.
+\]
+The derivative at one is
+\begin{align*}
+ P_\alpha'(1)
+ &=d+\sum_{i=0}^{d-1}i(m_i+\xi_i)\\
+ &=\frac{Md^2}{4}+\frac{d+1}{2}+\sum_{i=0}^{d-1}i\xi_i.
+\end{align*}
+Since
+\[
+ \left|\sum_{i=0}^{d-1}i\xi_i\right|
+ \leq\frac{\delta d^2}{2}\leq\frac{Rd^2}{16},
+\]
+we have
+\begin{equation}\label{eq:derivative-G}
+ P_\alpha'(1)\geq G,
+ \qquad G=\frac{Rd^2}{16}.
+\end{equation}
+
+For $1\leq t\leq1+c_0/d$, all coefficients have magnitude at most $R$, and
+\[
+ |P_\alpha''(t)|\leq C_0Rd^3
+\]
+for a universal $C_0$. Choose a universal $c'>0$ small enough that
+$C_0Rd^3(c'/d)\leq G/2$. Then for every
+$0<\epsilon\leq c'/d$,
+\begin{equation}\label{eq:derivative-interval}
+ P_\alpha'(t)\geq G/2
+ \quad\text{on }[1,1+\epsilon].
+\end{equation}
+
+It remains to lower-bound the probability that $S_\xi$ is in the crossing
+window. Its density $q_d$ is symmetric and unimodal. Its standard deviation
+is $\sigma=\delta\sqrt{d/3}$. Chebyshev's inequality and unimodality imply
+\[
+ \frac34\leq\Prb\{|S_\xi|\leq2\sigma\}
+ \leq4\sigma q_d(0).
+\]
+Hence
+\begin{equation}\label{eq:sum-density}
+ q_d(0)\geq\frac{3\sqrt3}{16\delta\sqrt d}.
+\end{equation}
+The density is continuous for $d\geq2$. Thus, for all sufficiently small
+$\epsilon$, it is at least half the right side of \eqref{eq:sum-density} on
+$[-G\epsilon/2,0]$. On the event
+\[
+ -G\epsilon/2\leq S_\xi\leq-G\epsilon/4,
+\]
+$P_\alpha(1)<0$, while \eqref{eq:derivative-interval} gives
+$P_\alpha(1+\epsilon)\geq0$. The intermediate value theorem supplies a root.
+The event has probability at least
+\[
+ c\frac1{\delta\sqrt d}G\epsilon
+ =c\kappa R d^{3/2}\epsilon.
+\]
+This proves the theorem. The phrase ``sufficiently small'' only ensures that
+the crossing window lies in a neighborhood where $q_d$ is bounded below.
+\end{proof}
+
+\subsection{Exact two-term calculation}
+
+Let $\alpha_0,\alpha_1$ be independent uniform variables on $[-1,1]$ and
+$Q(t)=\alpha_0+\alpha_1t^d$. Put $q=(1+\epsilon)^d$. A positive root lies in
+$[1,1+\epsilon]$ exactly when $-\alpha_0/\alpha_1\in[1,q]$. In the quadrant
+$\alpha_1>0$, $\alpha_0<0$, write $x=\alpha_1$ and $y=-\alpha_0$. The relevant
+area in the unit square is
+\begin{align*}
+ \int_0^{1/q}(qx-x)dx+\int_{1/q}^1(1-x)dx
+ =\frac{q-1}{2q}.
+\end{align*}
+The opposite-sign quadrant contributes the same area. Dividing by the total
+square area $4$ gives
+\[
+ \Prb\{Q\text{ has a root in }[1,1+\epsilon]\}
+ =\frac{q-1}{4q}.
+\]
+Since $q=1+d\epsilon+o(\epsilon)$, the local coefficient is $d/4$.
+
+\section{Exponential Features and Online Dispersion}
+
+For $F_i(t)=c_i e^{b_it}$, define $u=F/\|F\|_2$ and $w_i=u_i^2$. With
+$\bar b=\sum_iw_ib_i$, differentiation gives
+\[
+ u_i'=(b_i-\bar b)u_i,
+ \qquad
+ \|u'\|_2^2=\sum_iw_i(b_i-\bar b)^2.
+\]
+Popoviciu's variance inequality yields
+\[
+ \|u'\|_2\leq\frac{b_{\max}-b_{\min}}2.
+\]
+Substitution into the cube consequence of the dominated reference theorem
+proves the exponential feature claim.
+
+Finally consider the dispersion and regret corollary. An axis-aligned path
+between two points at Euclidean distance at most $\epsilon$ has total
+coordinate length at most $\sqrt p\epsilon$. On every segment, the dominated
+reference theorem and the path-conditioning assumption bound the expected
+number of crossed transition surfaces by
+\[
+ CAK\Gamma\sqrt p\epsilon.
+\]
+Summing over $T$ independent rounds gives the linear term in the dispersion
+bound. The Pfaffian path-hitting VC bound of \citet{balcan2025pfaffian}
+upgrades this fixed-path expectation to a uniform bound with additive
+$\widetilde O(\sqrt T)$. Substitution into the dispersed continuous
+exponential-weights theorem of \citet{balcan2018dispersion} gives the stated
+regret bound. Setting $r=T^{-1/2}$ proves the stated rate.
+
+\bibliography{references}
+
+\end{document}
