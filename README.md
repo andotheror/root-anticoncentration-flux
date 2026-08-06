@@ -9,13 +9,13 @@ Online algorithm configuration needs a local guarantee that a random transition 
 **Theorem.** For every coefficient density $f$ and normalized absolutely continuous boundary $(a,u)$, 
 
 $$
- \mathbb{P}\{X\in\mathcal{A}_I(a,u)\} \leq \mathcal{R}_0(f)\operatorname{TV}_I(a)+\mathcal{R}_1(f)\operatorname{Len}_I(u). 
+ \mathbb{P}\{X\in\mathcal{A}_I(a,u)\} \leq \mathcal{R}_0(f)\mathrm{TV}_I(a)+\mathcal{R}_1(f)\mathrm{Len}_I(u). 
 $$
 
  Moreover, define the universal root constant 
 
 $$
- C_{\mathrm{univ}}(f)= \sup_{I,a,u}\frac{\mathbb{P}\{X\in\mathcal{A}_I(a,u)\}} {\operatorname{TV}_I(a)+\operatorname{Len}_I(u)}, 
+ C_{\mathrm{univ}}(f)= \sup_{I,a,u}\frac{\mathbb{P}\{X\in\mathcal{A}_I(a,u)\}} {\mathrm{TV}_I(a)+\mathrm{Len}_I(u)}, 
 $$
 
  where zero denominators are omitted. Then 
@@ -27,7 +27,7 @@ $$
 **Corollary.** If $X\sim\mathcal N(0,I_N)$, then every normalized affine boundary satisfies 
 
 $$
- \mathbb{P}\{X\in\mathcal{A}_I(a,u)\} \leq\frac{\operatorname{TV}_I(a)}{\sqrt{2\pi}}+ \frac{\operatorname{Len}_I(u)}{\pi}. 
+ \mathbb{P}\{X\in\mathcal{A}_I(a,u)\} \leq\frac{\mathrm{TV}_I(a)}{\sqrt{2\pi}}+ \frac{\mathrm{Len}_I(u)}{\pi}. 
 $$
 
  Both coefficients are sharp, and $C_{\mathrm{univ}}=1/\sqrt{2\pi}$. For homogeneous boundaries, the sharp constant is $1/\pi$.
