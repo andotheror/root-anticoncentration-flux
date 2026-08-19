@@ -39,130 +39,47 @@
 ]
 
 \begin{abstract}
-Online algorithm configuration needs a local guarantee that a random
-transition boundary does not cross a short parameter interval. Existing
-polynomial bounds assume a bounded joint coefficient density and are
-quadratic in the degree. Recent work asks for natural necessary and
-sufficient coefficient conditions, polynomial guarantees under independent
-bounded marginals, and a normalization for Pfaffian boundaries. We address
-these questions through coefficient flux. For an affine boundary
-$a(t)+\langle X,u(t)\rangle=0$ with $\|u(t)\|_2=1$, we identify two Radon
-quantities, a slice density and a tangential first moment. Their maximum is
-exactly the best root-hitting constant uniform over all normalized affine
-boundaries. If the coefficient law is dominated by an isotropic log-concave
-law, both quantities are universally bounded. This gives a dimension-free
-bound controlled only by the total variation of $a$ and the spherical length
-of $u$. For monic degree-$d$ polynomials, the resulting joint-density bound is
-linear rather than quadratic in $d$. For independent coefficients with
-marginal densities at most $\kappa$ and support radius $R$, a Rogozin--Ball
-argument gives $O(\kappa R d^{3/2})$, and we construct product laws attaining
-this rate. Consequently, online losses with random monic transitions have
-sharp dispersion coefficient $\Theta(\kappa R d^{3/2})$ and
-$\widetilde O(\sqrt T)$ regret. Marginal density without independence can
-force a deterministic root. Finally, the normalized feature curve
-$F/\|F\|_2$ supplies a sufficient Pfaffian normalization and yields general
-dispersion and regret bounds. For exponential-kernel graph learning, the
-previously hidden conditioning is exactly controlled by the exponent range.
+Online algorithm configuration needs a local guarantee that a random transition boundary does not cross a short parameter interval. Existing polynomial bounds assume a bounded joint coefficient density and are quadratic in the degree. Recent work asks for natural necessary and sufficient coefficient conditions, polynomial guarantees under independent bounded marginals, and a normalization for Pfaffian boundaries. We address these questions through coefficient flux. For an affine boundary $a(t)+\langle X,u(t)\rangle=0$ with $\|u(t)\|_2=1$, we identify two Radon quantities, a slice density and a tangential first moment. Their maximum is exactly the best root-hitting constant uniform over all normalized affine boundaries. If the coefficient law is dominated by an isotropic log-concave law, both quantities are universally bounded. This gives a dimension-free bound controlled only by the total variation of $a$ and the spherical length of $u$. For monic degree-$d$ polynomials, the resulting joint-density bound is linear rather than quadratic in $d$. For independent coefficients with marginal densities at most $\kappa$ and support radius $R$, a Rogozin--Ball argument gives $O(\kappa R d^{3/2})$, and we construct product laws attaining this rate. Consequently, online losses with random monic transitions have sharp dispersion coefficient $\Theta(\kappa R d^{3/2})$ and $\widetilde O(\sqrt T)$ regret. Marginal density without independence can force a deterministic root. Finally, the normalized feature curve $F/\|F\|_2$ supplies a sufficient Pfaffian normalization and yields general dispersion and regret bounds. For exponential-kernel graph learning, the previously hidden conditioning is exactly controlled by the exponent range.
 \end{abstract}
 
 \section{Introduction}
 
-Many data-driven algorithm families have performance functions that are
-smooth except across transition boundaries. Examples include changes in a
-clustering merge, an active set, or a graph prediction. In online algorithm
-configuration, concentration of these boundaries determines whether the best
-parameter in hindsight can be learned with sublinear regret
-\citep{balcan2018dispersion,balcan2020semibandit,balcan2025pfaffian}.
+Many data-driven algorithm families have performance functions that are smooth except across transition boundaries. Examples include changes in a clustering merge, an active set, or a graph prediction. In online algorithm configuration, concentration of these boundaries determines whether the best parameter in hindsight can be learned with sublinear regret \citep{balcan2018dispersion,balcan2020semibandit,balcan2025pfaffian}.
 
-A recent invited open problem isolates the missing probabilistic step
-\citep{balcan2026open}. Let
-\[
- P_\alpha(t)=t^d+\sum_{i=0}^{d-1}\alpha_i t^i,
- \qquad \alpha\in[-R,R]^d.
-\]
-If the joint density is at most $\kappa$, the known guarantee for every
-interval $I$ is
+A recent invited open problem isolates the missing probabilistic step \citep{balcan2026open}. Let \[ P_\alpha(t)=t^d+\sum_{i=0}^{d-1}\alpha_i t^i, \qquad \alpha\in[-R,R]^d. \] If the joint density is at most $\kappa$, the known guarantee for every interval $I$ is
 \begin{align}\label{eq:prior}
  \Prb\{P_\alpha\text{ has a root in }I\}
  &\leq A\left\{\frac d{2R}+\frac{d(d-1)}4\right\}|I|,\notag\\
  A&=\kappa(2R)^d.
 \end{align}
-The open questions ask which coefficient laws admit a finite or polynomial
-constant, whether independent bounded marginal densities give a polynomial
-bound without passing through an exponential product density, and what
-normalization extends the result to Pfaffian feature vectors.
+The open questions ask which coefficient laws admit a finite or polynomial constant, whether independent bounded marginal densities give a polynomial bound without passing through an exponential product density, and what normalization extends the result to Pfaffian feature vectors.
 
-We give an exact answer for unrestricted normalized affine families, settle
-the requested independent-coordinate polynomial rate, and prove the proposed
-Pfaffian normalization sufficient. The correct geometric object is not the
-raw feature derivative. It is the motion of the affine hyperplane after
-whitening the coefficient law and normalizing the feature vector. Write
+We give an exact answer for unrestricted normalized affine families, settle the requested independent-coordinate polynomial rate, and prove the proposed Pfaffian normalization sufficient. The correct geometric object is not the raw feature derivative. It is the motion of the affine hyperplane after whitening the coefficient law and normalizing the feature vector. Write
 \begin{equation}\label{eq:normalized-boundary}
  h_X(t)=a(t)+\langle X,u(t)\rangle,
  \qquad u(t)\in\sphere^{N-1}.
 \end{equation}
-The event that \eqref{eq:normalized-boundary} has a root is the event that $X$
-belongs to a set swept out by affine hyperplanes. Its probability is controlled
-by two fluxes: mass crossing under normal translation and mass crossing under
-rotation. We prove that these two fluxes are also necessary for a theorem
-uniform over all normalized boundaries.
+The event that \eqref{eq:normalized-boundary} has a root is the event that $X$ belongs to a set swept out by affine hyperplanes. Its probability is controlled by two fluxes: mass crossing under normal translation and mass crossing under rotation. We prove that these two fluxes are also necessary for a theorem uniform over all normalized boundaries.
 
-This characterization turns distributional assumptions into root bounds.
-Domination by an isotropic log-concave law controls both fluxes in every
-dimension. Domination is broad enough to include an arbitrary density bounded
-on a cube, after comparison with the uniform law. Independence permits a
-different route. The sharp density bound for a normalized sum of independent
-bounded-density variables \citep{rudelson2015small} combines with bounded
-support and a midpoint argument.
+This characterization turns distributional assumptions into root bounds. Domination by an isotropic log-concave law controls both fluxes in every dimension. Domination is broad enough to include an arbitrary density bounded on a cube, after comparison with the uniform law. Independence permits a different route. The sharp density bound for a normalized sum of independent bounded-density variables \citep{rudelson2015small} combines with bounded support and a midpoint argument.
 
 Our main consequences are as follows.
 \begin{itemize}
 \item For arbitrary dependence and joint density at most $\kappa$ on
-$[-R,R]^d$, we replace \eqref{eq:prior} by
-\[
- C A\left(d-1+\frac{\sqrt{3d}}R\right)|I|.
-\]
-The leading degree dependence improves from $d^2$ to $d$.
-The same linear rate is necessary in the log-concave model, already for iid
-Gaussian coefficients.
+$[-R,R]^d$, we replace \eqref{eq:prior} by \[ C A\left(d-1+\frac{\sqrt{3d}}R\right)|I|. \] The leading degree dependence improves from $d^2$ to $d$. The same linear rate is necessary in the log-concave model, already for iid Gaussian coefficients.
 \item For independent coordinates with marginal densities at most $\kappa$,
-we obtain
-\[
- \sqrt{2d}\,\kappa\{1+R(d-1)\}|I|.
-\]
-This is polynomial in $d,R,\kappa$. A matching construction proves that the
-leading $\kappa R d^{3/2}$ rate cannot be improved for this distribution
-class.
+we obtain \[ \sqrt{2d}\,\kappa\{1+R(d-1)\}|I|. \] This is polynomial in $d,R,\kappa$. A matching construction proves that the leading $\kappa R d^{3/2}$ rate cannot be improved for this distribution class.
 \item For a nonvanishing feature vector $F$, bounded spherical speed of
-$F/\|F\|_2$ is sufficient for root anti-concentration. This verifies the
-normalization conjectured for Pfaffian boundaries. Controlling that speed from
-formal Pfaffian complexity remains application-specific.
+$F/\|F\|_2$ is sufficient for root anti-concentration. This verifies the normalization conjectured for Pfaffian boundaries. Controlling that speed from formal Pfaffian complexity remains application-specific.
 \item For one-dimensional online losses whose transitions are random monic
-polynomials, the dispersion coefficient is
-$\Theta(\kappa R d^{3/2})$. Continuous exponential weights therefore has
-$\widetilde O(K\kappa R d^{3/2}\sqrt T)$ regret for fixed Lipschitz and domain
-parameters. A matching construction makes the degree dependence sharp.
-For exponential-kernel graph learning, we explicitly bound the feature
-conditioning by half the exponent range. The general Pfaffian result retains
-explicit feature conditioning.
+polynomials, the dispersion coefficient is $\Theta(\kappa R d^{3/2})$. Continuous exponential weights therefore has $\widetilde O(K\kappa R d^{3/2}\sqrt T)$ regret for fixed Lipschitz and domain parameters. A matching construction makes the degree dependence sharp. For exponential-kernel graph learning, we explicitly bound the feature conditioning by half the exponent range. The general Pfaffian result retains explicit feature conditioning.
 \end{itemize}
 
-The flux identity itself has classical roots. \citet{edelman1995zeros} derive
-the homogeneous arbitrary-density expected-zero intensity from spherical
-hyperplane sweeps. In that homogeneous setting, our upper integrand is the
-same classical first-moment object followed by hit probability at most expected
-count. We do not claim that step as new. Coarea and Kac--Rice formulas give
-related identities for polynomial zero counts
-\citep{goetze2018correlation,feliu2022kacrice}. Our contributions are the
-affine translation--rotation decomposition, exact necessity for every
-normalized boundary, rough-density and distribution-class criteria, sharp
-finite-degree consequences, and the resulting online guarantees.
+The flux identity itself has classical roots. \citet{edelman1995zeros} derive the homogeneous arbitrary-density expected-zero intensity from spherical hyperplane sweeps. In that homogeneous setting, our upper integrand is the same classical first-moment object followed by hit probability at most expected count. We do not claim that step as new. Coarea and Kac--Rice formulas give related identities for polynomial zero counts \citep{goetze2018correlation,feliu2022kacrice}. Our contributions are the affine translation--rotation decomposition, exact necessity for every normalized boundary, rough-density and distribution-class criteria, sharp finite-degree consequences, and the resulting online guarantees.
 
 \section{Coefficient Flux}
 
-Let $X$ have density $f$ on $\mathbb R^N$. Write $d\mathcal H_u(x)$ for
-$d\mathcal H^{N-1}(x)$ on the slice $\langle u,x\rangle=s$. For
-$u,v\in\sphere^{N-1}$, define
+Let $X$ have density $f$ on $\mathbb R^N$. Write $d\mathcal H_u(x)$ for $d\mathcal H^{N-1}(x)$ on the slice $\langle u,x\rangle=s$. For $u,v\in\sphere^{N-1}$, define
 \begin{align}
  \Rzero(f)
  &=\sup_{u\in\sphere^{N-1}}\esssup_{s\in\mathbb R}
@@ -175,17 +92,7 @@ $u,v\in\sphere^{N-1}$, define
  \,d\mathcal H_u(x).
  \label{eq:r1}
 \end{align}
-For $N=1$, set $\Rone(f)=0$. Every absolutely continuous curve in
-$\sphere^0$ is constant, so there is no rotational term.
-The inner integrals are almost-everywhere Radon derivatives. Essential
-suprema therefore make the definitions invariant to the version of $f$.
-Equivalently, they are the supremal probability and weighted-moment ratios
-over slabs of positive width. This operational form also fixes exceptional
-Radon slices.
-The first quantity is the largest density of a one-dimensional projection.
-The second is its tangential first-moment analogue.
-More explicitly, if $J$ ranges over bounded intervals of positive length,
-then
+For $N=1$, set $\Rone(f)=0$. Every absolutely continuous curve in $\sphere^0$ is constant, so there is no rotational term. The inner integrals are almost-everywhere Radon derivatives. Essential suprema therefore make the definitions invariant to the version of $f$. Equivalently, they are the supremal probability and weighted-moment ratios over slabs of positive width. This operational form also fixes exceptional Radon slices. The first quantity is the largest density of a one-dimensional projection. The second is its tangential first-moment analogue. More explicitly, if $J$ ranges over bounded intervals of positive length, then
 \begin{align}
  \Rzero(f)
  &=\sup_{u,J}\frac{\Prb\{\langle u,X\rangle\in J\}}{|J|},
@@ -198,68 +105,30 @@ then
 \end{align}
 These formulas are often easier to verify than the Radon definitions.
 
-For a compact interval $I$ and absolutely continuous $a:I\to\mathbb R$ and
-$u:I\to\sphere^{N-1}$, let $\TV_I(a)=\int_I|a'(t)|dt$ and
-$\Len_I(u)=\int_I\|u'(t)\|_2dt$. Write
-\[
- \calA_I(a,u)=\{x:\exists t\in I, a(t)+\langle x,u(t)\rangle=0\}.
-\]
+For a compact interval $I$ and absolutely continuous $a:I\to\mathbb R$ and $u:I\to\sphere^{N-1}$, let $\TV_I(a)=\int_I|a'(t)|dt$ and $\Len_I(u)=\int_I\|u'(t)\|_2dt$. Write \[ \calA_I(a,u)=\{x:\exists t\in I, a(t)+\langle x,u(t)\rangle=0\}. \]
 
 \begin{theorem}[Affine flux bound]\label{thm:flux}
-For every coefficient density $f$ and normalized absolutely continuous
-boundary $(a,u)$,
+For every coefficient density $f$ and normalized absolutely continuous boundary $(a,u)$,
 \begin{equation}\label{eq:flux-bound}
  \Prb\{X\in\calA_I(a,u)\}
  \leq \Rzero(f)\TV_I(a)+\Rone(f)\Len_I(u).
 \end{equation}
-Moreover, define the universal root constant
-\[
- C_{\rm univ}(f)=
- \sup_{I,a,u}\frac{\Prb\{X\in\calA_I(a,u)\}}
- {\TV_I(a)+\Len_I(u)},
-\]
-where zero denominators are omitted. Then
+Moreover, define the universal root constant \[ C_{\rm univ}(f)= \sup_{I,a,u}\frac{\Prb\{X\in\calA_I(a,u)\}} {\TV_I(a)+\Len_I(u)}, \] where zero denominators are omitted. Then
 \begin{equation}\label{eq:exact-characterization}
  C_{\rm univ}(f)=\max\{\Rzero(f),\Rone(f)\}.
 \end{equation}
-Thus a finite linear bound for every normalized affine boundary exists if
-and only if both fluxes are finite.
+Thus a finite linear bound for every normalized affine boundary exists if and only if both fluxes are finite.
 \end{theorem}
 
-The proof uses the area formula rather than root counting. Let
-$H_t=\{x:\langle x,u(t)\rangle=-a(t)\}$. An absolutely continuous
-orthonormal frame $Q(t)$ for $u(t)^\perp$ parameterizes the sweep by
-\[
- \Phi(t,z)=-a(t)u(t)+Q(t)z.
-\]
-Its $N$-dimensional Jacobian is
-\[
- J_\Phi(t,z)=|a'(t)+\langle u'(t),\Phi(t,z)\rangle|.
-\]
-Discarding multiplicity in the area formula yields
+The proof uses the area formula rather than root counting. Let $H_t=\{x:\langle x,u(t)\rangle=-a(t)\}$. An absolutely continuous orthonormal frame $Q(t)$ for $u(t)^\perp$ parameterizes the sweep by \[ \Phi(t,z)=-a(t)u(t)+Q(t)z. \] Its $N$-dimensional Jacobian is \[ J_\Phi(t,z)=|a'(t)+\langle u'(t),\Phi(t,z)\rangle|. \] Discarding multiplicity in the area formula yields
 \begin{align}\label{eq:sweep}
  \Prb\{X\in\calA_I(a,u)\}
  &\leq\int_I\int_{H_t}|a'(t)+\langle u'(t),x\rangle|\notag\\
  &\hspace{24mm}f(x)\,d\mathcal H^{N-1}(x)dt.
 \end{align}
-Equation \eqref{eq:flux-bound} follows by writing
-$u'=\|u'\|v$ with $v\perp u$. For necessity, translated parallel
-hyperplanes recover \eqref{eq:slab-r0} exactly. For orthogonal $u,v$, take
-$u_\theta=u\cos\theta+v\sin\theta$ and $a(\theta)=-s$. If
-$Y=\langle u,X\rangle$ and $Z=\langle v,X\rangle$, averaging the root
-probability over $s$ in an interval $J$, dividing by $h|J|$, and sending
-$h\downarrow0$ gives
-\[
- \frac{\E[|Z|\mathbf1\{Y\in J\}]}{|J|}.
-\]
-Thus infinitesimal great-circle rotations recover the slab form of
-\eqref{eq:r1}. Truncation and dominated-convergence details are in the
-supplement.
+Equation \eqref{eq:flux-bound} follows by writing $u'=\|u'\|v$ with $v\perp u$. For necessity, translated parallel hyperplanes recover \eqref{eq:slab-r0} exactly. For orthogonal $u,v$, take $u_\theta=u\cos\theta+v\sin\theta$ and $a(\theta)=-s$. If $Y=\langle u,X\rangle$ and $Z=\langle v,X\rangle$, averaging the root probability over $s$ in an interval $J$, dividing by $h|J|$, and sending $h\downarrow0$ gives \[ \frac{\E[|Z|\mathbf1\{Y\in J\}]}{|J|}. \] Thus infinitesimal great-circle rotations recover the slab form of \eqref{eq:r1}. Truncation and dominated-convergence details are in the supplement.
 
-Theorem~\ref{thm:flux} avoids a bound on the number of roots and does not
-require simple roots. For a restricted feature family, \eqref{eq:flux-bound}
-uses only the directions and tangents reached by that family. Necessity holds
-for every translated or rotational subfamily it contains.
+Theorem~\ref{thm:flux} avoids a bound on the number of roots and does not require simple roots. For a restricted feature family, \eqref{eq:flux-bound} uses only the directions and tangents reached by that family. Necessity holds for every translated or rotational subfamily it contains.
 
 The Gaussian case makes the two roles transparent.
 
@@ -270,64 +139,30 @@ If $X\sim\mathcal N(0,I_N)$, then every normalized affine boundary satisfies
  \leq\frac{\TV_I(a)}{\sqrt{2\pi}}+
  \frac{\Len_I(u)}{\pi}.
 \end{equation}
-Both coefficients are sharp, and
-$C_{\rm univ}=1/\sqrt{2\pi}$. For homogeneous boundaries, the sharp
-constant is $1/\pi$.
+Both coefficients are sharp, and $C_{\rm univ}=1/\sqrt{2\pi}$. For homogeneous boundaries, the sharp constant is $1/\pi$.
 \end{corollary}
 
-Indeed, orthogonal Gaussian projections $Y,Z$ are independent. Hence
-$p_u(s)=(2\pi)^{-1/2}e^{-s^2/2}$ and
-$r_{u,v}(s)=p_u(s)\E|Z|=\pi^{-1}e^{-s^2/2}$. The claim follows from
-Theorem~\ref{thm:flux} and its translation and rotation constructions. The
-homogeneous statement recovers the local content of the spherical-length
-formula of \citet{edelman1995zeros}, now as a hit-probability bound.
+Indeed, orthogonal Gaussian projections $Y,Z$ are independent. Hence $p_u(s)=(2\pi)^{-1/2}e^{-s^2/2}$ and $r_{u,v}(s)=p_u(s)\E|Z|=\pi^{-1}e^{-s^2/2}$. The claim follows from Theorem~\ref{thm:flux} and its translation and rotation constructions. The homogeneous statement recovers the local content of the spherical-length formula of \citet{edelman1995zeros}, now as a hit-probability bound.
 
-The tangential flux is genuinely separate from ordinary projection
-anti-concentration. Let $X=(Y,Z)$ with $Y$ uniform on $[-1,1]$ and $Z$ an
-independent standard Cauchy variable. Every unit projection has a uniformly
-bounded density. Indeed, convolution bounds its density by the smaller of the
-rescaled uniform and Cauchy density bounds. Hence $\Rzero(f)<\infty$. In
-contrast, for $u=(1,0)$ and $v=(0,1)$,
+The tangential flux is genuinely separate from ordinary projection anti-concentration. Let $X=(Y,Z)$ with $Y$ uniform on $[-1,1]$ and $Z$ an independent standard Cauchy variable. Every unit projection has a uniformly bounded density. Indeed, convolution bounds its density by the smaller of the rescaled uniform and Cauchy density bounds. Hence $\Rzero(f)<\infty$. In contrast, for $u=(1,0)$ and $v=(0,1)$,
 \begin{align*}
  r_{u,v}(s)&=p_Y(s)\E|Z|=\infty\\
  &\hspace{12mm}\text{for almost every }s\in[-1,1].
 \end{align*}
-Thus bounded small-ball probabilities for fixed projections do not control
-rotating boundaries. The quantity $\Rone$ is necessary even in dimension two.
+Thus bounded small-ball probabilities for fixed projections do not control rotating boundaries. The quantity $\Rone$ is necessary even in dimension two.
 
 \section{Log-Concave Domination}
 
-The exact criterion becomes useful when its two Radon quantities can be
-controlled. A probability law $\mu$ is $A$-dominated by $\nu$ if
-$d\mu/d\nu\leq A$ almost everywhere.
+The exact criterion becomes useful when its two Radon quantities can be controlled. A probability law $\mu$ is $A$-dominated by $\nu$ if $d\mu/d\nu\leq A$ almost everywhere.
 
 \begin{lemma}[Log-concave flux]\label{lem:logconcave}
-There is a universal $C<\infty$ such that every isotropic log-concave density
-$g$ on $\mathbb R^N$ satisfies
-\[
- \Rzero(g)\leq C,
- \qquad \Rone(g)\leq C.
-\]
+There is a universal $C<\infty$ such that every isotropic log-concave density $g$ on $\mathbb R^N$ satisfies \[ \Rzero(g)\leq C, \qquad \Rone(g)\leq C. \]
 \end{lemma}
 
-Only two-dimensional marginals are needed. For orthogonal $u,v$, the density
-of $(\langle X,u\rangle,\langle X,v\rangle)$ is isotropic and log-concave.
-A fixed-dimensional envelope gives
-$g_{u,v}(y,z)\leq C_1e^{-c_1\sqrt{y^2+z^2}}$
-by the two-dimensional case of Lemma 2 in \citet{balcan2013active}, based on
-\citet{lovasz2007geometry}. Integrating in $z$ controls both
-the slice mass and its first tangential moment. The constants do not depend on
-$N$.
+Only two-dimensional marginals are needed. For orthogonal $u,v$, the density of $(\langle X,u\rangle,\langle X,v\rangle)$ is isotropic and log-concave. A fixed-dimensional envelope gives $g_{u,v}(y,z)\leq C_1e^{-c_1\sqrt{y^2+z^2}}$ by the two-dimensional case of Lemma 2 in \citet{balcan2013active}, based on \citet{lovasz2007geometry}. Integrating in $z$ controls both the slice mass and its first tangential moment. The constants do not depend on $N$.
 
 \begin{theorem}[Dominated reference law]\label{thm:dominated}
-Let $\nu$ be log-concave with mean $m$ and positive covariance $\Sigma$.
-Suppose the coefficient law $\mu$ is $A$-dominated by $\nu$. For
-absolutely continuous $\psi:I\to\mathbb R$ and
-$F:I\to\mathbb R^N$ with $F(t)\neq0$, let
-\[
- \phi_\alpha(t)=\psi(t)+\langle\alpha,F(t)\rangle,
-\]
-define
+Let $\nu$ be log-concave with mean $m$ and positive covariance $\Sigma$. Suppose the coefficient law $\mu$ is $A$-dominated by $\nu$. For absolutely continuous $\psi:I\to\mathbb R$ and $F:I\to\mathbb R^N$ with $F(t)\neq0$, let \[ \phi_\alpha(t)=\psi(t)+\langle\alpha,F(t)\rangle, \] define
 \begin{align}\label{eq:whitening}
  q(t)&=\|\Sigma^{1/2}F(t)\|_2,
  &u(t)&=\frac{\Sigma^{1/2}F(t)}{q(t)},\notag\\
@@ -340,66 +175,38 @@ Then for every interval $I$,
 \end{equation}
 \end{theorem}
 
-This is coordinate-free. It remains valid for nonsmooth coefficient densities
-and arbitrary dependence. The reference law supplies the geometry, while $A$
-measures the allowed departure from it.
+This is coordinate-free. It remains valid for nonsmooth coefficient densities and arbitrary dependence. The reference law supplies the geometry, while $A$ measures the allowed departure from it.
 
-The normalization has two useful invariances. An invertible affine change of
-coefficient coordinates is absorbed by $m$ and $\Sigma$. Also, multiplying
-both $F$ and $\psi$ by a positive scalar function changes neither $a$ nor $u$.
-A locally nonzero scalar changes both only by its locally constant sign. In
-the centered homogeneous case,
-the pointwise speed is
+The normalization has two useful invariances. An invertible affine change of coefficient coordinates is absorbed by $m$ and $\Sigma$. Also, multiplying both $F$ and $\psi$ by a positive scalar function changes neither $a$ nor $u$. A locally nonzero scalar changes both only by its locally constant sign. In the centered homogeneous case, the pointwise speed is
 \begin{equation}\label{eq:spherical-speed}
  \|u'(t)\|_2=
  \frac{\|(I-u(t)u(t)^\top)\Sigma^{1/2}F'(t)\|_2}{q(t)}.
 \end{equation}
-This is the component of feature motion that rotates the decision hyperplane.
-Radial growth of $F$ is irrelevant, which is why a raw bound on $\|F'\|$ is
-not the right condition.
+This is the component of feature motion that rotates the decision hyperplane. Radial growth of $F$ is irrelevant, which is why a raw bound on $\|F'\|$ is not the right condition.
 
 \subsection{Bounded joint density on a cube}
 
-Suppose $\mu$ is supported on $[-R,R]^N$ and has density at most $\kappa$.
-It is $A=\kappa(2R)^N$ dominated by the uniform law on the cube, whose
-covariance is $(R^2/3)I$. Put $\widehat\psi=\psi/\|F\|_2$ and
-$\widehat F=F/\|F\|_2$. Theorem~\ref{thm:dominated} gives
+Suppose $\mu$ is supported on $[-R,R]^N$ and has density at most $\kappa$. It is $A=\kappa(2R)^N$ dominated by the uniform law on the cube, whose covariance is $(R^2/3)I$. Put $\widehat\psi=\psi/\|F\|_2$ and $\widehat F=F/\|F\|_2$. Theorem~\ref{thm:dominated} gives
 \begin{align}\label{eq:cube}
  \Prb\{\phi_\alpha\text{ has a zero in }I\}
  &\leq CA\left\{\frac{\sqrt3}{R}
  \TV_I(\widehat\psi)\right.\notag\\
  &\hspace{25mm}\left.+\Len_I(\widehat F)\right\}.
 \end{align}
-There is no explicit dimension or support-radius penalty beyond the normalized
-density $A$ and affine offset. In the homogeneous case $\psi=0$, spherical
-feature length is the only conditioning quantity.
+There is no explicit dimension or support-radius penalty beyond the normalized density $A$ and affine offset. In the homogeneous case $\psi=0$, spherical feature length is the only conditioning quantity.
 
 \begin{corollary}[Normalized Pfaffian boundary]\label{cor:pfaffian}
-Let $F=(F_1,\ldots,F_N)$ be a nonvanishing Pfaffian feature vector on an
-interval $J$. Under the cube law above, if
-$F/\|F\|_2$ is $L_F$-Lipschitz, then
-\[
- \Prb\{\exists t\in I:\langle\alpha,F(t)\rangle=0\}
- \leq CA L_F|I|
-\]
-for every $I\subseteq J$.
+Let $F=(F_1,\ldots,F_N)$ be a nonvanishing Pfaffian feature vector on an interval $J$. Under the cube law above, if $F/\|F\|_2$ is $L_F$-Lipschitz, then \[ \Prb\{\exists t\in I:\langle\alpha,F(t)\rangle=0\} \leq CA L_F|I| \] for every $I\subseteq J$.
 \end{corollary}
 
-This proves that the normalized Lipschitz condition proposed by
-\citet{balcan2026open} is sufficient. Pfaffian complexity is relevant for
-bounding $L_F$ and the path-hitting VC dimension, but not for the
-anti-concentration step itself.
+This proves that the normalized Lipschitz condition proposed by \citet{balcan2026open} is sufficient. Pfaffian complexity is relevant for bounding $L_F$ and the path-hitting VC dimension, but not for the anti-concentration step itself.
 
 \section{Independent Marginals}
 
-Domination by the uniform cube can be expensive for product laws because
-$A\leq(2R\kappa)^N$. Independence instead gives direct projection
-anti-concentration.
+Domination by the uniform cube can be expensive for product laws because $A\leq(2R\kappa)^N$. Independence instead gives direct projection anti-concentration.
 
 \begin{theorem}[Independent coefficients]\label{thm:independent}
-Suppose $\alpha_1,\ldots,\alpha_N$ are independent, supported on $[-R,R]$,
-and have densities at most $\kappa$. Let $a:I\to\mathbb R$ and
-$u:I\to\sphere^{N-1}$ be $L_a$- and $L_u$-Lipschitz. Then
+Suppose $\alpha_1,\ldots,\alpha_N$ are independent, supported on $[-R,R]$, and have densities at most $\kappa$. Let $a:I\to\mathbb R$ and $u:I\to\sphere^{N-1}$ be $L_a$- and $L_u$-Lipschitz. Then
 \begin{align}\label{eq:independent}
  &\Prb\{\exists t\in I:
  a(t)+\langle\alpha,u(t)\rangle=0\}\notag\\
@@ -407,21 +214,9 @@ $u:I\to\sphere^{N-1}$ be $L_a$- and $L_u$-Lipschitz. Then
 \end{align}
 \end{theorem}
 
-The density of every unit projection of $\alpha$ is at most
-$\sqrt2\kappa$ by the sharp Rogozin--Ball comparison
-\citep{rudelson2015small}. If a root occurs, evaluating the boundary at the
-midpoint of $I$ places that fixed projection in an interval of width at most
-$(L_a+R\sqrt N L_u)|I|$. This proves \eqref{eq:independent} without
-Kac--Rice regularity.
+The density of every unit projection of $\alpha$ is at most $\sqrt2\kappa$ by the sharp Rogozin--Ball comparison \citep{rudelson2015small}. If a root occurs, evaluating the boundary at the midpoint of $I$ places that fixed projection in an interval of width at most $(L_a+R\sqrt N L_u)|I|$. This proves \eqref{eq:independent} without Kac--Rice regularity.
 
-Neither independence nor a projection condition can be omitted. Let
-$r=1/4$, draw $Z\sim\mathrm{Unif}[-1/4,1/4]$, and set
-\[
- \alpha_1=Z,\qquad \alpha_0=-r^2-rZ.
-\]
-Both marginals have bounded densities and support, but
-$t^2+\alpha_1t+\alpha_0$ has the root $r$ almost surely. Thus coordinatewise
-marginal bounds alone permit an atom in the root distribution.
+Neither independence nor a projection condition can be omitted. Let $r=1/4$, draw $Z\sim\mathrm{Unif}[-1/4,1/4]$, and set \[ \alpha_1=Z,\qquad \alpha_0=-r^2-rZ. \] Both marginals have bounded densities and support, but $t^2+\alpha_1t+\alpha_0$ has the root $r$ almost surely. Thus coordinatewise marginal bounds alone permit an atom in the root distribution.
 
 \section{Sharp Polynomial Bounds}
 
@@ -433,50 +228,30 @@ For the monic polynomial, set
 \end{align*}
 
 \begin{lemma}[Monomial conditioning]\label{lem:monomial}
-Globally on $\mathbb R$,
-\[
- \operatorname{Lip}(u)\leq d-1,\qquad
- \operatorname{Lip}(a_0)\leq\sqrt d.
-\]
+Globally on $\mathbb R$, \[ \operatorname{Lip}(u)\leq d-1,\qquad \operatorname{Lip}(a_0)\leq\sqrt d. \]
 \end{lemma}
 
-The first inequality follows by projecting $F'$ orthogonally to $F$. For the
-second, on $[0,1]$ monotonicity gives
-$a_0'\leq d t^{d-1}/\|F\|_2\leq\sqrt d$. For $t\geq1$, let
-$y=t^{-2}$ and $Q(y)=1+\cdots+y^{d-1}$. Then
-\[
- a_0'(t)=\frac{\sum_{j=0}^{d-1}(j+1)y^j}{Q(y)^{3/2}}
- \leq\sqrt{Q(y)}\leq\sqrt d,
-\]
-because the first $d$ coefficients of $Q^2$ are $j+1$. Symmetry handles
-negative $t$.
+The first inequality follows by projecting $F'$ orthogonally to $F$. For the second, on $[0,1]$ monotonicity gives $a_0'\leq d t^{d-1}/\|F\|_2\leq\sqrt d$. For $t\geq1$, let $y=t^{-2}$ and $Q(y)=1+\cdots+y^{d-1}$. Then \[ a_0'(t)=\frac{\sum_{j=0}^{d-1}(j+1)y^j}{Q(y)^{3/2}} \leq\sqrt{Q(y)}\leq\sqrt d, \] because the first $d$ coefficients of $Q^2$ are $j+1$. Symmetry handles negative $t$.
 
 \begin{corollary}[Monic polynomials]\label{cor:polynomial}
-For coefficients supported on $[-R,R]^d$ with joint density at most $\kappa$,
-write $A=\kappa(2R)^d$. Then
+For coefficients supported on $[-R,R]^d$ with joint density at most $\kappa$, write $A=\kappa(2R)^d$. Then
 \begin{equation}\label{eq:monic-joint}
  \Prb\{P_\alpha\text{ has a root in }I\}
  \leq CA\left(d-1+\frac{\sqrt{3d}}R\right)|I|.
 \end{equation}
-If the coordinates are independent and each marginal density is at most
-$\kappa$, then
+If the coordinates are independent and each marginal density is at most $\kappa$, then
 \begin{equation}\label{eq:monic-independent}
  \Prb\{P_\alpha\text{ has a root in }I\}
  \leq\sqrt{2d}\,\kappa\{1+R(d-1)\}|I|.
 \end{equation}
 \end{corollary}
 
-Equation \eqref{eq:monic-joint} improves the leading $d^2$ dependence in
-\eqref{eq:prior} to $d$. Equation \eqref{eq:monic-independent} answers the
-polynomial-bound part of Open Question 1 without an exponentially large joint
-density. The next result shows that its leading rate is minimax sharp.
+Equation \eqref{eq:monic-joint} improves the leading $d^2$ dependence in \eqref{eq:prior} to $d$. Equation \eqref{eq:monic-independent} answers the polynomial-bound part of Open Question 1 without an exponentially large joint density. The next result shows that its leading rate is minimax sharp.
 
 First, the linear degree in the log-concave result cannot be improved.
 
 \begin{proposition}[Gaussian monic lower bound]\label{prop:gaussian-monic}
-Let $\alpha_0,\ldots,\alpha_{d-1}$ be iid standard Gaussian and $d\geq2$.
-Let $H_\epsilon$ denote the event that $P_\alpha$ has a root in
-$[1,1+\epsilon]$. Then
+Let $\alpha_0,\ldots,\alpha_{d-1}$ be iid standard Gaussian and $d\geq2$. Let $H_\epsilon$ denote the event that $P_\alpha$ has a root in $[1,1+\epsilon]$. Then
 \begin{equation}\label{eq:gaussian-monic-lower}
  \lim_{\epsilon\downarrow0}\frac{\Prb(H_\epsilon)}{\epsilon}
  \geq\frac{e^{-1/(2d)}\sqrt{d^2-1}}{\pi\sqrt{12}}.
@@ -484,17 +259,10 @@ $[1,1+\epsilon]$. Then
 In particular, the local root constant is $\Omega(d)$.
 \end{proposition}
 
-To see the scale, $(P_\alpha(1),P_\alpha'(1))$ is jointly Gaussian. Given
-$P_\alpha(1)=0$, the derivative has mean $(d+1)/2$ and variance
-$d(d^2-1)/12$. The Kac--Rice density and
-$\E|\mathcal N(m,\sigma^2)|\geq\sigma\sqrt{2/\pi}$ give
-\eqref{eq:gaussian-monic-lower}. The supplement justifies the passage from
-root intensity to local hit probability.
+To see the scale, $(P_\alpha(1),P_\alpha'(1))$ is jointly Gaussian. Given $P_\alpha(1)=0$, the derivative has mean $(d+1)/2$ and variance $d(d^2-1)/12$. The Kac--Rice density and $\E|\mathcal N(m,\sigma^2)|\geq\sigma\sqrt{2/\pi}$ give \eqref{eq:gaussian-monic-lower}. The supplement justifies the passage from root intensity to local hit probability.
 
 \begin{theorem}[Product-law lower bound]\label{thm:lower}
-There are universal $c,c'>0$ such that for every even $d\geq4$, $R\geq1$,
-and $\kappa R\geq4$, one can choose independent coefficient laws supported on
-$[-R,R]$, each with density $\kappa$, for which
+There are universal $c,c'>0$ such that for every even $d\geq4$, $R\geq1$, and $\kappa R\geq4$, one can choose independent coefficient laws supported on $[-R,R]$, each with density $\kappa$, for which
 \begin{equation}\label{eq:lower}
  \Prb\{P_\alpha\text{ has a root in }[1,1+\epsilon]\}
  \geq c\kappa R d^{3/2}\epsilon
@@ -502,34 +270,17 @@ $[-R,R]$, each with density $\kappa$, for which
 for all sufficiently small $\epsilon\leq c'/d$.
 \end{theorem}
 
-The construction shifts the lower half of the coefficients near $-R/2$ and
-the upper half near $R/2$. At $t=1$, the polynomial value is a centered sum
-of $d$ uniform noises, with density $\Omega(\kappa/\sqrt d)$ at zero. Its
-derivative has deterministic size $\Omega(Rd^2)$. A one-sided value interval
-therefore forces a crossing with probability
-$\Omega(\kappa R d^{3/2}\epsilon)$. The proof is direct and does not infer a
-hit probability from an expected root count.
+The construction shifts the lower half of the coefficients near $-R/2$ and the upper half near $R/2$. At $t=1$, the polynomial value is a centered sum of $d$ uniform noises, with density $\Omega(\kappa/\sqrt d)$ at zero. Its derivative has deterministic size $\Omega(Rd^2)$. A one-sided value interval therefore forces a crossing with probability $\Omega(\kappa R d^{3/2}\epsilon)$. The proof is direct and does not infer a hit probability from an expected root count.
 
-Here is the quantitative core. Let $d$ be even, $M=R/2$, and
-$\delta=(2\kappa)^{-1}$. Center coefficients with indices below $d/2$ at
-$-M-1/d$ and the rest at $M-1/d$, then add independent
-$\mathrm{Unif}[-\delta,\delta]$ noises $\xi_i$. The assumptions place every
-coefficient in $[-R,R]$. At one,
+Here is the quantitative core. Let $d$ be even, $M=R/2$, and $\delta=(2\kappa)^{-1}$. Center coefficients with indices below $d/2$ at $-M-1/d$ and the rest at $M-1/d$, then add independent $\mathrm{Unif}[-\delta,\delta]$ noises $\xi_i$. The assumptions place every coefficient in $[-R,R]$. At one,
 \begin{align*}
  P_\alpha(1)&=S:=\sum_{i=0}^{d-1}\xi_i,\\
  P_\alpha'(1)&=\frac{Md^2}{4}+\frac{d+1}{2}
  +\sum_{i=0}^{d-1}i\xi_i\geq\frac{Rd^2}{16}.
 \end{align*}
-The symmetric unimodal density $q_d$ of $S$ obeys
-$q_d(0)\geq3\sqrt3/(16\delta\sqrt d)$. For sufficiently small $\epsilon$, a
-negative interval of width $\Theta(Rd^2\epsilon)$ for $S$ forces a crossing
-before $1+\epsilon$. Multiplying width by density gives
-\eqref{eq:lower}. The supplement controls the derivative throughout the
-interval and verifies the support constants.
+The symmetric unimodal density $q_d$ of $S$ obeys $q_d(0)\geq3\sqrt3/(16\delta\sqrt d)$. For sufficiently small $\epsilon$, a negative interval of width $\Theta(Rd^2\epsilon)$ for $S$ forces a crossing before $1+\epsilon$. Multiplying width by density gives \eqref{eq:lower}. The supplement controls the derivative throughout the interval and verifies the support constants.
 
-Linear spherical-speed dependence is also unavoidable. If
-$Q(t)=\alpha_0+\alpha_1t^d$ with iid $\mathrm{Unif}[-1,1]$ coefficients,
-direct integration gives, for $q=(1+\epsilon)^d$,
+Linear spherical-speed dependence is also unavoidable. If $Q(t)=\alpha_0+\alpha_1t^d$ with iid $\mathrm{Unif}[-1,1]$ coefficients, direct integration gives, for $q=(1+\epsilon)^d$,
 \begin{align}\label{eq:two-term}
  \Prb\{Q\text{ has a root in }[1,1+\epsilon]\}
  &=\frac{q-1}{4q},\notag\\
@@ -539,9 +290,7 @@ direct integration gives, for $q=(1+\epsilon)^d$,
 
 \section{Sharp Online Polynomial Dispersion}
 
-The independent-coordinate bound gives a complete online consequence without
-an unspecified feature condition. Recall that losses
-$\ell_1,\ldots,\ell_T$ are $f$-point-dispersed when
+The independent-coordinate bound gives a complete online consequence without an unspecified feature condition. Recall that losses $\ell_1,\ldots,\ell_T$ are $f$-point-dispersed when
 \begin{align}\label{eq:f-point-definition}
  \E\max_{\substack{\rho,\rho'\\
  \|\rho-\rho'\|_2\leq\epsilon}}
@@ -551,224 +300,79 @@ $\ell_1,\ldots,\ell_T$ are $f$-point-dispersed when
 \end{align}
 
 \begin{corollary}[Sharp polynomial dispersion]\label{cor:poly-online}
-Let $\Theta\subset\mathbb R$ be a compact interval. In each of $T$
-independent rounds, suppose a $[0,1]$-valued loss is piecewise $L$-Lipschitz
-and its discontinuities lie among the roots of at most $K$ monic degree-$d$
-polynomials. Within each polynomial, assume the $d$ nonleading coefficients
-are independent, supported on $[-R,R]$, and have densities at most $\kappa$.
-Put
-\[
- B_d=\sqrt{2d}\,\kappa\{1+R(d-1)\}.
-\]
-Then
+Let $\Theta\subset\mathbb R$ be a compact interval. In each of $T$ independent rounds, suppose a $[0,1]$-valued loss is piecewise $L$-Lipschitz and its discontinuities lie among the roots of at most $K$ monic degree-$d$ polynomials. Within each polynomial, assume the $d$ nonleading coefficients are independent, supported on $[-R,R]$, and have densities at most $\kappa$. Put \[ B_d=\sqrt{2d}\,\kappa\{1+R(d-1)\}. \] Then
 \begin{equation}\label{eq:poly-dispersion}
  f(T,\epsilon)\leq K B_dT\epsilon
  +\widetilde O_{d,K}(\sqrt T).
 \end{equation}
-In the full-information setting, on a domain of radius $D$ with an
-$r_0$-interior comparator, continuous exponential weights has, for
-$0<r\leq r_0$, regret
+In the full-information setting, on a domain of radius $D$ with an $r_0$-interior comparator, continuous exponential weights has, for $0<r\leq r_0$, regret
 \begin{equation}\label{eq:poly-regret}
  O\left(\sqrt{T\log(D/r)}+f(T,r)+TLr\right).
 \end{equation}
-Thus $r=T^{-1/2}$ gives
-\[
- \widetilde O\!\left(
- [1+L+K\kappa\{\sqrt d+Rd^{3/2}\}]\sqrt T\right).
-\]
-Conversely, if $\Theta$ contains $[1,1+c'/d]$, then for even $d\geq4$,
-$R\geq1$, and $\kappa R\geq4$, there are iid rounds with $K=1$ and
-piecewise-constant losses such that
+Thus $r=T^{-1/2}$ gives \[ \widetilde O\!\left( [1+L+K\kappa\{\sqrt d+Rd^{3/2}\}]\sqrt T\right). \] Conversely, if $\Theta$ contains $[1,1+c'/d]$, then for even $d\geq4$, $R\geq1$, and $\kappa R\geq4$, there are iid rounds with $K=1$ and piecewise-constant losses such that
 \begin{equation}\label{eq:poly-dispersion-lower}
  f(T,\epsilon)\geq c\kappa R d^{3/2}T\epsilon
 \end{equation}
 for all sufficiently small $\epsilon\leq c'/d$.
 \end{corollary}
 
-For a fixed interval of length $\epsilon$, Corollary~\ref{cor:polynomial}
-and a union bound give expected crossing count at most
-$KB_dT\epsilon$. The polynomial path-hitting VC bound of
-\citet{balcan2025pfaffian} makes the interval uniform at additive
-$\widetilde O_{d,K}(\sqrt T)$ cost, which proves
-\eqref{eq:poly-dispersion}. Equation \eqref{eq:poly-regret} is the dispersed
-continuous-exponential-weights theorem of \citet{balcan2018dispersion}. For
-the lower bound, use iid copies of Theorem~\ref{thm:lower} and set
-$\ell_\alpha(\rho)=\mathbf1\{P_\alpha(\rho)\geq0\}$. Its construction has
-$P_\alpha(1)<0\leq P_\alpha(1+\epsilon)$ on the forcing event used in the
-proof, whose probability has the stated lower bound. The fixed pair
-$(1,1+\epsilon)$ therefore contributes the right side of
-\eqref{eq:poly-dispersion-lower} in expectation. Hence the leading dispersion
-scale, not only the root bound, is minimax sharp.
+For a fixed interval of length $\epsilon$, Corollary~\ref{cor:polynomial} and a union bound give expected crossing count at most $KB_dT\epsilon$. The polynomial path-hitting VC bound of \citet{balcan2025pfaffian} makes the interval uniform at additive $\widetilde O_{d,K}(\sqrt T)$ cost, which proves \eqref{eq:poly-dispersion}. Equation \eqref{eq:poly-regret} is the dispersed continuous-exponential-weights theorem of \citet{balcan2018dispersion}. For the lower bound, use iid copies of Theorem~\ref{thm:lower} and set $\ell_\alpha(\rho)=\mathbf1\{P_\alpha(\rho)\geq0\}$. Its construction has $P_\alpha(1)<0\leq P_\alpha(1+\epsilon)$ on the forcing event used in the proof, whose probability has the stated lower bound. The fixed pair $(1,1+\epsilon)$ therefore contributes the right side of \eqref{eq:poly-dispersion-lower} in expectation. Hence the leading dispersion scale, not only the root bound, is minimax sharp.
 
 \section{Beyond Polynomials and Online Regret}
 
-For exponential features $F_i(t)=c_i e^{b_it}$, write $u=F/\|F\|_2$ and
-$w_i=u_i^2$. Differentiation gives
+For exponential features $F_i(t)=c_i e^{b_it}$, write $u=F/\|F\|_2$ and $w_i=u_i^2$. Differentiation gives
 \begin{align*}
  u_i'&=(b_i-\bar b)u_i,\\
  \|u'\|_2^2&=\operatorname{Var}_w(b)
  \leq\frac{(b_{\max}-b_{\min})^2}{4}.
 \end{align*}
-Thus \eqref{eq:cube} yields a root constant
-$CA(b_{\max}-b_{\min})/2$. This makes explicit the dependence suppressed in
-the earlier finite bound for random exponential sums
-\citep{balcan2021semisupervised}. The same calculation applies to any feature
-family through its normalized spherical speed.
+Thus \eqref{eq:cube} yields a root constant $CA(b_{\max}-b_{\min})/2$. This makes explicit the dependence suppressed in the earlier finite bound for random exponential sums \citep{balcan2021semisupervised}. The same calculation applies to any feature family through its normalized spherical speed.
 
-The calculation directly instantiates the Gaussian-kernel graph family in
-\citet{balcan2021semisupervised}. Its label changes occur at roots of
-exponential polynomials generated by the graph objective.
+The calculation directly instantiates the Gaussian-kernel graph family in \citet{balcan2021semisupervised}. Its label changes occur at roots of exponential polynomials generated by the graph objective.
 
 \begin{corollary}[Exponential-kernel graph learning]\label{cor:graph}
-Consider the one-parameter graph-based semi-supervised losses of
-\citet{balcan2021semisupervised}. Suppose each round has at most $K$ transition
-equations of the form
-\[
- \sum_{i=1}^N\alpha_i e^{b_i\rho}=0,
- \qquad b_i\in[b_{\min},b_{\max}],
-\]
-and the coefficient vector in each equation is supported on $[-R,R]^N$ with
-density at most $\kappa$. Let $A=\kappa(2R)^N$, assume rounds are independent,
-and put $B=b_{\max}-b_{\min}$. Then
+Consider the one-parameter graph-based semi-supervised losses of \citet{balcan2021semisupervised}. Suppose each round has at most $K$ transition equations of the form \[ \sum_{i=1}^N\alpha_i e^{b_i\rho}=0, \qquad b_i\in[b_{\min},b_{\max}], \] and the coefficient vector in each equation is supported on $[-R,R]^N$ with density at most $\kappa$. Let $A=\kappa(2R)^N$, assume rounds are independent, and put $B=b_{\max}-b_{\min}$. Then
 \begin{equation}\label{eq:graph-dispersion}
  f(T,\epsilon)\leq \frac{CAKB}{2}T\epsilon
  +\widetilde O_{N,K}(\sqrt T).
 \end{equation}
-In the full-information setting, continuous exponential weights consequently
-has
-\[
- \widetilde O([1+L+AKB]\sqrt T)
-\]
-regret for fixed domain radius and interiority. For a Gaussian graph kernel
-parameterized by $\rho=\sigma^{-2}$, $B$ is the range of the exponents induced
-by the squared graph distances. Thus the previously suppressed transition
-conditioning is an explicit instance quantity.
-If the coordinates of every coefficient vector are instead independent with
-marginal densities at most $\kappa$ and support $[-R,R]$, the factor $CA/2$ in
-\eqref{eq:graph-dispersion} improves to $\kappa R\sqrt{N/2}$. The regret is then
-\[
- \widetilde O([1+L+\kappa RK B\sqrt N]\sqrt T),
-\]
-which is polynomial in every displayed parameter.
+In the full-information setting, continuous exponential weights consequently has \[ \widetilde O([1+L+AKB]\sqrt T) \] regret for fixed domain radius and interiority. For a Gaussian graph kernel parameterized by $\rho=\sigma^{-2}$, $B$ is the range of the exponents induced by the squared graph distances. Thus the previously suppressed transition conditioning is an explicit instance quantity. If the coordinates of every coefficient vector are instead independent with marginal densities at most $\kappa$ and support $[-R,R]$, the factor $CA/2$ in \eqref{eq:graph-dispersion} improves to $\kappa R\sqrt{N/2}$. The regret is then \[ \widetilde O([1+L+\kappa RK B\sqrt N]\sqrt T), \] which is polynomial in every displayed parameter.
 \end{corollary}
 
-Indeed, the uniform cube is a log-concave reference and the exponential
-feature calculation gives $\Len_I(u)\leq B|I|/2$. A union bound over equations
-and the one-dimensional path-hitting VC theorem prove
-\eqref{eq:graph-dispersion}. The dispersed online-optimization theorem with
-$r=T^{-1/2}$ gives the regret statement. The independent-coordinate version
-uses Theorem~\ref{thm:independent} with $L_a=0$ and $L_u=B/2$.
+Indeed, the uniform cube is a log-concave reference and the exponential feature calculation gives $\Len_I(u)\leq B|I|/2$. A union bound over equations and the one-dimensional path-hitting VC theorem prove \eqref{eq:graph-dispersion}. The dispersed online-optimization theorem with $r=T^{-1/2}$ gives the regret statement. The independent-coordinate version uses Theorem~\ref{thm:independent} with $L_a=0$ and $L_u=B/2$.
 
-We state the online consequence in the notation of
-\citet{balcan2025pfaffian}. Suppose each round has at most $K$ transition
-hypersurfaces of fixed Pfaffian degree, function degree, and common chain
-length. Along every axis-aligned path segment $s$ of length $|s|$, assume the
-restriction of each whitened, normalized boundary satisfies
+We state the online consequence in the notation of \citet{balcan2025pfaffian}. Suppose each round has at most $K$ transition hypersurfaces of fixed Pfaffian degree, function degree, and common chain length. Along every axis-aligned path segment $s$ of length $|s|$, assume the restriction of each whitened, normalized boundary satisfies
 \begin{equation}\label{eq:gamma}
  \TV_s(a)+\Len_s(u)\leq\Gamma |s|.
 \end{equation}
 \begin{corollary}[Dispersion and regret]\label{cor:online}
-Assume rounds are independent and every coefficient law is $A$-dominated by
-its log-concave reference. In $p$ parameter dimensions, the sequence is
-$f$-point-dispersed with
+Assume rounds are independent and every coefficient law is $A$-dominated by its log-concave reference. In $p$ parameter dimensions, the sequence is $f$-point-dispersed with
 \begin{equation}\label{eq:dispersion}
  f(T,\epsilon)\leq
  CAK\Gamma\sqrt p\,T\epsilon+\widetilde O(\sqrt T).
 \end{equation}
-For losses in $[0,1]$ that are piecewise $L$-Lipschitz on a domain of radius
-$D$ with an $r_0$-interior comparator, continuous exponential weights has
-regret, for $0<r\leq r_0$,
+For losses in $[0,1]$ that are piecewise $L$-Lipschitz on a domain of radius $D$ with an $r_0$-interior comparator, continuous exponential weights has regret, for $0<r\leq r_0$,
 \begin{equation}\label{eq:regret}
  O\left(\sqrt{pT\log(D/r)}+f(T,r)+TLr\right).
 \end{equation}
-In particular, $r=T^{-1/2}$ gives $\widetilde O(\sqrt T)$ regret when the
-displayed structural parameters are fixed.
+In particular, $r=T^{-1/2}$ gives $\widetilde O(\sqrt T)$ regret when the displayed structural parameters are fixed.
 \end{corollary}
 
-A path joining two points at Euclidean distance $\epsilon$ has at most $p$
-axis-aligned segments and total length at most $\sqrt p\epsilon$. Let
-$D(T,s)$ count rounds whose discontinuity set meets such a path. For a fixed
-path, Theorem~\ref{thm:dominated}, condition \eqref{eq:gamma}, and a union
-bound over $K$ surfaces give
-\[
- \E D(T,s)\leq CAK\Gamma\sqrt p\,T\epsilon.
-\]
-The Pfaffian path-hitting VC theorem of \citet{balcan2025pfaffian} gives
-\[
- \E\sup_s D(T,s)
- \leq\sup_s\E D(T,s)+\widetilde O(\sqrt T),
-\]
-where the suppressed constant depends on the fixed Pfaffian complexities, $p$,
-and $K$. A Lipschitz violation between two points implies a boundary crossing on
-their path, so \eqref{eq:f-point-definition} now gives
-\eqref{eq:dispersion}. Equation \eqref{eq:regret} is the existing dispersed
-online-optimization theorem. Our new input is the coefficient-to-crossing
-bound. The same domination formulation is compatible with adaptive smoothed
-adversaries through existing coupling reductions
-\citep{haghtalab2024smoothed}.
+A path joining two points at Euclidean distance $\epsilon$ has at most $p$ axis-aligned segments and total length at most $\sqrt p\epsilon$. Let $D(T,s)$ count rounds whose discontinuity set meets such a path. For a fixed path, Theorem~\ref{thm:dominated}, condition \eqref{eq:gamma}, and a union bound over $K$ surfaces give \[ \E D(T,s)\leq CAK\Gamma\sqrt p\,T\epsilon. \] The Pfaffian path-hitting VC theorem of \citet{balcan2025pfaffian} gives \[ \E\sup_s D(T,s) \leq\sup_s\E D(T,s)+\widetilde O(\sqrt T), \] where the suppressed constant depends on the fixed Pfaffian complexities, $p$, and $K$. A Lipschitz violation between two points implies a boundary crossing on their path, so \eqref{eq:f-point-definition} now gives \eqref{eq:dispersion}. Equation \eqref{eq:regret} is the existing dispersed online-optimization theorem. Our new input is the coefficient-to-crossing bound. The same domination formulation is compatible with adaptive smoothed adversaries through existing coupling reductions \citep{haghtalab2024smoothed}.
 
 \section{Related Work and Scope}
 
-Expected zero counts for Gaussian and general coefficient laws have a long
-history. The spherical-length formula of \citet{edelman1995zeros} is the
-closest geometric precursor to our homogeneous flux. Exact correlation
-functions for independent continuous polynomial coefficients follow from
-coarea \citep{goetze2018correlation}. Rice inequalities for independent
-random linear combinations bound expected total zeros through coordinate
-variation \citep{briquel2020tau}. Recent work studies total real zeros of
-fewnomials, sparse polynomials, and Muntz polynomials
-\citep{burgisser2019fewnomials,gindal2020sparse,lubinsky2025muntz}. These
-themes continue in concentration inequalities for Kac and general random
-polynomials \citep{can2025concentration,aguirre2024concentration}, dependent
-trigonometric coefficients \citep{angst2024dependent}, and root separation
-and noncentered fluctuations
-\citep{michelen2025separation,do2026noncentered}. Pending work refines the
-nonuniversal constant in expected Kac root counts, expectation and variance
-for Weyl polynomials, and microscopic local universality
-\citep{lam2025nonuniversal,aguirre2025weyl,michelen2026universality}. We read
-these results as complementary. The closest local-location results establish
-a non-Poissonian $1/n$ real-root scale near the unit circle and $1/n$ hole
-radii for Kac polynomials and derivatives
-\citep{michelen2021near,nguyen2024holes}. They concern iid asymptotic counts,
-correlations, separation, or hole scales, not a finite-degree
-distribution-class constant for the probability of any root in every
-interval. Expected counts can upper bound a hit probability, but their
-assumptions and asymptotics differ from the local coefficient-smoothness
-question here.
+Expected zero counts for Gaussian and general coefficient laws have a long history. The spherical-length formula of \citet{edelman1995zeros} is the closest geometric precursor to our homogeneous flux. Exact correlation functions for independent continuous polynomial coefficients follow from coarea \citep{goetze2018correlation}. Rice inequalities for independent random linear combinations bound expected total zeros through coordinate variation \citep{briquel2020tau}. Recent work studies total real zeros of fewnomials, sparse polynomials, and Muntz polynomials \citep{burgisser2019fewnomials,gindal2020sparse,lubinsky2025muntz}. These themes continue in concentration inequalities for Kac and general random polynomials \citep{can2025concentration,aguirre2024concentration}, dependent trigonometric coefficients \citep{angst2024dependent}, and root separation and noncentered fluctuations \citep{michelen2025separation,do2026noncentered}. Pending work refines the nonuniversal constant in expected Kac root counts, expectation and variance for Weyl polynomials, and microscopic local universality \citep{lam2025nonuniversal,aguirre2025weyl,michelen2026universality}. We read these results as complementary. The closest local-location results establish a non-Poissonian $1/n$ real-root scale near the unit circle and $1/n$ hole radii for Kac polynomials and derivatives \citep{michelen2021near,nguyen2024holes}. They concern iid asymptotic counts, correlations, separation, or hole scales, not a finite-degree distribution-class constant for the probability of any root in every interval. Expected counts can upper bound a hit probability, but their assumptions and asymptotics differ from the local coefficient-smoothness question here.
 
-Nonlinear small-ball theory instead controls
-$\Prb\{|g(X)-z|\leq\epsilon\}$ for a fixed polynomial map of random input.
-Recent work gives dimension-free variance, small-ball, and Fourier criteria
-under symmetric log-concave laws \citep{glazer2026anticoncentration}. Those
-results do not directly control the existential event that a coefficient-linear
-family has a root somewhere along a moving parameter interval.
+Nonlinear small-ball theory instead controls $\Prb\{|g(X)-z|\leq\epsilon\}$ for a fixed polynomial map of random input. Recent work gives dimension-free variance, small-ball, and Fourier criteria under symmetric log-concave laws \citep{glazer2026anticoncentration}. Those results do not directly control the existential event that a coefficient-linear family has a root somewhere along a moving parameter interval.
 
-Projection density is classical in probability. We use the sharp consequence
-of Rogozin's convolution theorem and Ball's cube slicing theorem in the form
-proved by \citet{rudelson2015small}. Log-concavity supplies dimension-free
-two-dimensional envelopes \citep{lovasz2007geometry}. The novelty is their
-use with normalized boundary geometry to obtain the sharp polynomial root
-bounds and online consequences.
+Projection density is classical in probability. We use the sharp consequence of Rogozin's convolution theorem and Ball's cube slicing theorem in the form proved by \citet{rudelson2015small}. Log-concavity supplies dimension-free two-dimensional envelopes \citep{lovasz2007geometry}. The novelty is their use with normalized boundary geometry to obtain the sharp polynomial root bounds and online consequences.
 
-Our bounds expose an unavoidable conditioning parameter. Formal Pfaffian
-degree alone cannot control root concentration, as a rescaled linear feature
-already shows \citep{balcan2026open}. Spherical speed is invariant to scalar
-rescaling of $F$ and measures exactly the hyperplane motion that coefficients
-see. It may still be large for an ill-conditioned feature family. Any
-application must therefore bound $\Gamma$ from its instance structure.
+Our bounds expose an unavoidable conditioning parameter. Formal Pfaffian degree alone cannot control root concentration, as a rescaled linear feature already shows \citep{balcan2026open}. Spherical speed is invariant to scalar rescaling of $F$ and measures exactly the hyperplane motion that coefficients see. It may still be large for an ill-conditioned feature family. Any application must therefore bound $\Gamma$ from its instance structure.
 
 \section{Conclusion}
 
-Coefficient flux gives an exact answer for universal normalized affine
-boundaries and turns natural coefficient models into sharp local root bounds.
-It settles the requested independent-coordinate polynomial rate and proves
-the proposed Pfaffian normalization sufficient while explaining the remaining
-conditioning requirement. The independent-coordinate theorem and its online
-dispersion consequence are minimax sharp, and the joint-density theorem
-removes a full factor of degree from the prior polynomial guarantee. More
-broadly, the result separates two tasks in online algorithm configuration:
-probability controls hyperplane flux, while problem geometry controls
-normalized feature length.
+Coefficient flux gives an exact answer for universal normalized affine boundaries and turns natural coefficient models into sharp local root bounds. It settles the requested independent-coordinate polynomial rate and proves the proposed Pfaffian normalization sufficient while explaining the remaining conditioning requirement. The independent-coordinate theorem and its online dispersion consequence are minimax sharp, and the joint-density theorem removes a full factor of degree from the prior polynomial guarantee. More broadly, the result separates two tasks in online algorithm configuration: probability controls hyperplane flux, while problem geometry controls normalized feature length.
 
 \balance
 \bibliography{references}
