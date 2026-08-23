@@ -62,12 +62,8 @@ anti-concentration, online algorithm configuration, Radon transform, root-hittin
 
 ## Files
 
-- `aistats2027.sty`
-- `fancyhdr.sty`
-- `main.bbl`
-- `main.pdf`
-- `main.tex`
-- `references.bib`
-- `supplement.bbl`
-- `supplement.pdf`
-- `supplement.tex`
+- `main_old_2026-07-30.pdf`, the paper as first published, with its OpenTimestamps proof `main_old_2026-07-30.pdf.ots`.
+- `main.pdf`, the current version.
+- `supplement_old_2026-07-30.pdf`, the supplement as first published, with its OpenTimestamps proof `supplement_old_2026-07-30.pdf.ots`.
+- source: `aistats2027.sty`, `main.tex`, `references.bib`, `supplement.tex`.
+- also: `main.bbl`, `supplement.bbl`.
